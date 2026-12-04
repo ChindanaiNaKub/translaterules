@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 """Blind test loop harness: compile -> engine -> checks -> boundary tests, with bounded repair."""
-import json, sys, importlib.util
+import json, sys, importlib.util, re
 sys.path.insert(0, "src")
 from llm.runner import MockProvider
+
+def _format_path(path):
+    out = ""
+    for part in path:
+        if isinstance(part, int):
+            out += "[{}]".format(part)
+        else:
+            out = (out + "." + str(part)) if out else str(part)
+    return out
 
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -25,15 +34,37 @@ def run_checks(compiled):
     try:
         import jsonschema
         jsonschema.validate(compiled, json.load(open("schema/rule.schema.json")))
+    except jsonschema.ValidationError as e:
+        path = _format_path(e.path)
+        msg = e.message
+        m = re.search(r"'([^']+)' is a required property", msg)
+        if m and "is a required property" in msg:
+            prop = m.group(1)
+            loc = ("{}.{}".format(path, prop) if path else prop)
+            errors.append("{} is a required property".format(loc))
+        else:
+            errors.append(("{}: {}".format(path, msg)) if path else msg)
+        return errors
     except Exception as e:
-        errors.append(f"schema: {e}")
+        errors.append("schema: {}".format(e))
         return errors
     pack = compiler_mod.compile_rule(compiled)
     try:
         import jsonschema
         jsonschema.validate(pack, json.load(open("schema/engine.schema.json")))
+    except jsonschema.ValidationError as e:
+        path = _format_path(e.path)
+        msg = e.message
+        m = re.search(r"'([^']+)' is a required property", msg)
+        if m and "is a required property" in msg:
+            prop = m.group(1)
+            loc = ("{}.{}".format(path, prop) if path else prop)
+            errors.append("{} is a required property".format(loc))
+        else:
+            errors.append(("{}: {}".format(path, msg)) if path else msg)
+        return errors
     except Exception as e:
-        errors.append(f"engine schema: {e}")
+        errors.append("engine schema: {}".format(e))
         return errors
     lf = logic_mod.check_limits(pack)
     if lf: errors.append(f"logic: {lf}")

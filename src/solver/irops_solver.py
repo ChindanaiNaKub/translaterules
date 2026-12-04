@@ -256,7 +256,7 @@ def evaluate_pairing(pairing, packs=None):
                                  "acclimated": d["acclimated"], "scheduled_fdp_minutes": d.get("scheduled_fdp_minutes")},
                       "result": r})
         trace.append({"rule_id": "CFR_14_117_3", "citation": "14 CFR § 117.3",
-                      "source_xml_hash": source_hash("data/bundle_117_3.json") if os.path.exists("data/bundle_117_3.json") else None,
+                      "source_xml_hash": source_hash("data/bundle_117.3.json") if os.path.exists("data/bundle_117.3.json") else None,
                       "derived": {"acclimated": d["acclimated"], "theater_transition": crew.get("theater_transition")},
                       "result": {"ok": True, "acclimated": d["acclimated"]}})
         if crew.get("deadhead_minutes", 0) > 0:

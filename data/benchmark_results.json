@@ -1,16 +1,32 @@
 {
   "117.23": {
+    "hardware_tier": "Qwen2.5-3B-Instruct Q4_K_M (local llama-server)",
     "first_pass_ok": false,
-    "errors": [
-      "HTTP Error 400: Bad Request"
+    "first_pass_errors": [
+      "tables[0].id is a required property"
     ],
-    "elapsed": 0.01
+    "post_repair_ok": false,
+    "post_repair_errors": [
+      "Expecting value: line 1 column 1 (char 0)"
+    ],
+    "errors": [
+      "Expecting value: line 1 column 1 (char 0)"
+    ],
+    "elapsed": 73.48
   },
   "117.25": {
+    "hardware_tier": "Qwen2.5-3B-Instruct Q4_K_M (local llama-server)",
     "first_pass_ok": false,
-    "errors": [
-      "HTTP Error 400: Bad Request"
+    "first_pass_errors": [
+      "tables[0].id is a required property"
     ],
-    "elapsed": 0.0
+    "post_repair_ok": false,
+    "post_repair_errors": [
+      "tables[0].id is a required property"
+    ],
+    "errors": [
+      "tables[0].id is a required property"
+    ],
+    "elapsed": 187.35
   }
 }

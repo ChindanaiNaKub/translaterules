@@ -13,6 +13,12 @@ python3 -m pytest
 python3 src/solver/irops_solver.py
 ```
 
+## Scope expansion
+
+- Add sections: 117.15, 117.19, 117.21, 117.27, 117.29.
+- Add domains: rest beyond 117, duty limits, cumulative limits.
+- Add deeper evals: real model runs, more mutations, cross-section checks.
+
 ## What it catches
 
 - 5 mutation types: table shift, stripped cross-reference, paraphrased quote,
@@ -25,6 +31,12 @@ python3 src/solver/irops_solver.py
 Local model (TinyLlama 1.1B Q4) cold-start compilation of § 117.23 and § 117.25
 failed at the grammar-decoding boundary (HTTP 400), exposing that strict JSON
 grammars stall on these sections. See `data/benchmark_results.json`.
+
+## Local model
+
+- Download: `hf download Qwen/Qwen2.5-3B-Instruct-GGUF qwen2.5-3b-instruct-q4_k_m.gguf --local-dir ~/.local/share/translaterules/models`
+- Serve: `scripts/run_local_model.sh`
+- Default runner now uses local model. Cloud use needs `ALLOW_CLOUD_LLM=1`.
 
 ## Run
 
