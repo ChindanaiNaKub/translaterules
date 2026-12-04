@@ -9,8 +9,8 @@ hash-locked sign-off bundle guard correctness. Nothing executes without sign-off
 ## Reproduce
 
 ```bash
-python3 -m pytest
-python3 src/solver/irops_solver.py
+python3 -m pytest          # suite: 27 tests (cross_section 13, evaluator 2, logic 1, schema 2, sections 2, solver 7)
+python3 src/solver/irops_solver.py   # runs from any directory; writes data/irops_results.json
 ```
 
 ## Scope expansion
