@@ -6,12 +6,23 @@ Pattern: run a small local model safely in a regulated domain. The LLM compiles
 regulation text into structured rules; deterministic checks, mutation tests, and a
 hash-locked sign-off bundle guard correctness. Nothing executes without sign-off.
 
-## Reproduce
+## Reproduce (locked environment)
+
+Tested on Python 3.14. One command reproduces every offline gate from
+pinned dependencies (no container; nothing to maintain beyond pip):
 
 ```bash
-python3 -m pytest          # suite: 27 tests (cross_section 13, evaluator 2, logic 1, schema 2, sections 2, solver 7)
-python3 src/solver/irops_solver.py   # runs from any directory; writes data/irops_results.json
+python3 -m pip install -r requirements.txt
+bash scripts/reproduce.sh
 ```
+
+The script runs the pytest suite (27 tests), the 117.13 logic gate, the
+mutation gate (5/5 caught), the blind loop on mock fixtures (15/15
+boundary tests), and a solver smoke over the replay pairings, then
+verifies the data outputs are left with no diff. It backs up and
+restores the solver and blind-loop outputs so the command leaves
+data/ untouched. No model server or network access is needed; the
+local-model benchmark stays opt-in (see below).
 
 ## Scope expansion
 
