@@ -13,8 +13,10 @@ BUNDLE_HASH_FILE = "data/bundle_hashes.json"
 
 LOADED_FILES = {
     "117.13": ("data/engine_117_13.json", "data/bundle_117_13.json", "data/signoff_117_13.json"),
+    "117.19": ("data/compiled_117_19.json", "data/bundle_117.19.json", "data/signoff_117_19.json"),
     "117.23": ("data/compiled_117_23.json", "data/bundle_117_23.json", "data/signoff_117_23.json"),
     "117.25": ("data/compiled_117_25.json", "data/bundle_117_25.json", "data/signoff_117_25.json"),
+    "117.3": ("data/compiled_117_3.json", "data/bundle_117.3.json", "data/signoff_117_3.json"),
 }
 
 class ManifestLockError(Exception):
@@ -220,10 +222,85 @@ def load_verified_packs():
     verify_manifest()
     packs = {
         "117.13": json.load(open("data/engine_117_13.json")),
+        "117.19": json.load(open("data/compiled_117_19.json")),
         "117.23": json.load(open("data/compiled_117_23.json")),
         "117.25": json.load(open("data/compiled_117_25.json")),
+        "117.3": json.load(open("data/compiled_117_3.json")),
     }
     return packs
+
+
+def evaluate_117_19_extension(table_max_minutes, scheduled_fdp_minutes, extension=None,
+                             cumulative_fdp_exceeded=False):
+    # 14 CFR 117.19 extension rules for one duty period.
+    # extension is None (no extension claimed) or a dict with:
+    #   phase: "pre_takeoff" (117.19(a)) or "post_takeoff" (117.19(b))
+    #   minutes: extra minutes beyond the Table B/C maximum being claimed
+    #   unforeseen: bool, an unforeseen operational circumstance arose
+    #   times_used_since_rest: int, how many >30-min extensions since last 117.25(b) rest
+    # Returns allowed plus which failures it excuses and whether reporting is due.
+    if extension is None:
+        ok = scheduled_fdp_minutes <= table_max_minutes
+        return {"allowed": ok,
+                "citation": "14 CFR \u00a7 117.19(a)(1)" if not ok else "14 CFR \u00a7 117.19",
+                "reason": "no extension claimed" if ok else "over table maximum without extension",
+                "excuses_table": False, "excuses_cumulative_fdp": False,
+                "reporting_required": False}
+    phase = extension.get("phase", "pre_takeoff")
+    minutes = int(extension.get("minutes", extension.get("extension_minutes", 0)))
+    unforeseen = bool(extension.get("unforeseen", False))
+    times = int(extension.get("times_used_since_rest", 1))
+    over_table = scheduled_fdp_minutes - table_max_minutes
+    # No overage: extension unneeded but harmless when otherwise valid.
+    if over_table <= 0:
+        return {"allowed": True, "citation": "14 CFR \u00a7 117.19",
+                "reason": "within table maximum, no extension needed",
+                "excuses_table": False, "excuses_cumulative_fdp": False,
+                "reporting_required": False}
+    if not unforeseen:
+        cit = "14 CFR \u00a7 117.19(a)(1)" if phase == "pre_takeoff" else "14 CFR \u00a7 117.19(b)(1)"
+        return {"allowed": False, "citation": cit,
+                "reason": "extension requires unforeseen operational circumstances",
+                "excuses_table": False, "excuses_cumulative_fdp": False,
+                "reporting_required": False}
+    if minutes > 30 and times > 1:
+        cit = "14 CFR \u00a7 117.19(a)(2)" if phase == "pre_takeoff" else "14 CFR \u00a7 117.19(b)(2)"
+        return {"allowed": False, "citation": cit,
+                "reason": "extension over 30 minutes only once before 117.25(b) rest",
+                "excuses_table": False, "excuses_cumulative_fdp": False,
+                "reporting_required": True}
+    reporting = minutes > 30
+    if phase == "pre_takeoff":
+        if minutes > 120:
+            return {"allowed": False, "citation": "14 CFR \u00a7 117.19(a)(1)",
+                    "reason": "pre-takeoff extension capped at 2 hours",
+                    "excuses_table": False, "excuses_cumulative_fdp": False,
+                    "reporting_required": reporting}
+        if over_table > minutes:
+            return {"allowed": False, "citation": "14 CFR \u00a7 117.19(a)(1)",
+                    "reason": "scheduled overage exceeds claimed extension minutes",
+                    "excuses_table": False, "excuses_cumulative_fdp": False,
+                    "reporting_required": reporting}
+        if cumulative_fdp_exceeded:
+            return {"allowed": False, "citation": "14 CFR \u00a7 117.19(a)(3)",
+                    "reason": "pre-takeoff extension may not exceed 117.23(c) cumulative limits",
+                    "excuses_table": False, "excuses_cumulative_fdp": False,
+                    "reporting_required": reporting}
+        return {"allowed": True, "citation": "14 CFR \u00a7 117.19(a)(1)",
+                "reason": "pre-takeoff unforeseen extension within 2 hours and cumulative limits",
+                "excuses_table": True, "excuses_cumulative_fdp": False,
+                "reporting_required": reporting}
+    # post_takeoff: 117.19(b)(1) allows extension to land with no 2-hour cap,
+    # and 117.19(b)(3) allows exceeding 117.23(c) cumulative FDP limits.
+    if over_table > minutes and minutes > 0:
+        return {"allowed": False, "citation": "14 CFR \u00a7 117.19(b)(1)",
+                "reason": "scheduled overage exceeds claimed extension minutes",
+                "excuses_table": False, "excuses_cumulative_fdp": False,
+                "reporting_required": reporting}
+    return {"allowed": True, "citation": "14 CFR \u00a7 117.19(b)(1)",
+            "reason": "post-takeoff unforeseen extension to land; may exceed 117.23(c) per 117.19(b)(3)",
+            "excuses_table": True, "excuses_cumulative_fdp": True,
+            "reporting_required": reporting}
 
 def evaluate_pairing(pairing, packs=None):
     trace = []
@@ -276,9 +353,53 @@ def evaluate_pairing(pairing, packs=None):
                   "source_xml_hash": source_hash("data/bundle_117_25.json"),
                   "inputs": {"rest_blocks": pairing.get("rest_blocks", [])},
                   "result": t25})
+    # 14 CFR 117.19 extension evaluation with 117.23(c) cross-section.
+    # Table maximum comes from the first 117.13 duty result when present.
+    table_max_minutes = None
+    scheduled_minutes = None
+    for t in trace:
+        if t.get("rule_id") == packs["117.13"]["rule_id"] and "max_fdp_minutes" in t["result"]:
+            table_max_minutes = t["result"]["max_fdp_minutes"]
+            scheduled_minutes = t["inputs"].get("scheduled_fdp_minutes")
+            break
+    if table_max_minutes is None:
+        scheduled_minutes = derive_scheduled_fdp_minutes(pairing) or 0
+        table_max_minutes = scheduled_minutes
+    cumulative_fdp_exceeded = any(
+        c.get("id") in ("fdp_168", "fdp_672") and not c.get("ok", True)
+        for c in t23.get("checks", []))
+    ext_spec = pairing.get("extension")
+    pack19 = packs.get("117.19", {"rule_id": "CFR_14_117_19"})
+    ext_result = evaluate_117_19_extension(
+        table_max_minutes, scheduled_minutes or 0, ext_spec, cumulative_fdp_exceeded)
+    trace.append({"rule_id": pack19.get("rule_id", "CFR_14_117_19"),
+                  "citation": ext_result["citation"],
+                  "source_xml_hash": source_hash("data/bundle_117.19.json")
+                  if os.path.exists("data/bundle_117.19.json") else None,
+                  "inputs": {"table_max_minutes": table_max_minutes,
+                             "scheduled_fdp_minutes": scheduled_minutes,
+                             "extension": ext_spec,
+                             "cumulative_fdp_exceeded": cumulative_fdp_exceeded},
+                  "result": {"ok": ext_result["allowed"],
+                             "reporting_required": ext_result["reporting_required"],
+                             "reason": ext_result["reason"]}})
+    excuses_table = bool(ext_result.get("allowed") and ext_result.get("excuses_table"))
+    excuses_cumulative_fdp = bool(ext_result.get("allowed") and ext_result.get("excuses_cumulative_fdp"))
     legal = True
     for t in trace:
         res = t["result"]
+        # A valid 117.19 extension excuses its Table B overage.
+        if excuses_table and t.get("rule_id") == packs["117.13"]["rule_id"] and "allowed" in res:
+            if not res["allowed"]:
+                continue
+        # A valid post-takeoff extension excuses 117.23(c) FDP overages per 117.19(b)(3),
+        # but never excuses 117.23(b) flight-time overages.
+        if excuses_cumulative_fdp and t.get("citation") == "14 CFR § 117.23" and "ok" in res:
+            checks = res.get("checks", [])
+            flight_fail = any(c.get("id", "").startswith("ft_") and not c.get("ok", True) for c in checks)
+            fdp_fail = any(c.get("id", "").startswith("fdp_") and not c.get("ok", True) for c in checks)
+            if fdp_fail and not flight_fail:
+                continue
         if "allowed" in res:
             if not res["allowed"]: legal = False
         elif "ok" in res:

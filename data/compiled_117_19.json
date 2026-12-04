@@ -1,0 +1,192 @@
+{
+  "rule_id": "CFR_14_117_19",
+  "citation": "14 CFR \u00a7 117.19",
+  "title": "Flight duty period extensions",
+  "source": "eCFR title 14 part 117",
+  "fetched_date": "2026-12-02",
+  "units": {
+    "time": "minutes",
+    "clock": "UTC",
+    "distance": "nautical_miles"
+  },
+  "inputs": [
+    {
+      "name": "table_max_minutes",
+      "type": "integer",
+      "unit": "minutes",
+      "required": true,
+      "description": "Table B or C maximum for the duty"
+    },
+    {
+      "name": "scheduled_fdp_minutes",
+      "type": "integer",
+      "unit": "minutes",
+      "required": true,
+      "description": "Scheduled flight duty period minutes"
+    },
+    {
+      "name": "extension_minutes",
+      "type": "integer",
+      "unit": "minutes",
+      "required": false,
+      "description": "Requested extension minutes beyond table maximum"
+    },
+    {
+      "name": "phase",
+      "type": "string",
+      "unit": "text",
+      "required": false,
+      "description": "pre_takeoff or post_takeoff"
+    },
+    {
+      "name": "unforeseen",
+      "type": "boolean",
+      "unit": "flag",
+      "required": false,
+      "description": "Unforeseen operational circumstance arose"
+    },
+    {
+      "name": "cumulative_would_exceed",
+      "type": "boolean",
+      "unit": "flag",
+      "required": false,
+      "description": "Extension would exceed 117.23(c) cumulative FDP limits"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "allowed",
+      "type": "boolean",
+      "unit": "flag",
+      "description": "Whether the extended FDP is allowed"
+    },
+    {
+      "name": "citation",
+      "type": "string",
+      "unit": "text",
+      "description": "Citation for applied extension rule"
+    }
+  ],
+  "tables": [],
+  "clauses": [
+    {
+      "id": "117.19.a",
+      "citation": "14 CFR \u00a7 117.19(a)",
+      "verbatim_quote": "(a) For augmented and unaugmented operations, if unforeseen operational circumstances arise prior to takeoff:",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.a.1",
+      "citation": "14 CFR \u00a7 117.19(a)(1)",
+      "verbatim_quote": "(1) The pilot in command and the certificate holder may extend the maximum flight duty period permitted in Tables B or C of this part up to 2 hours. The pilot in command and the certificate holder may also extend the maximum combined flight duty period and reserve availability period limits specified in \u00a7 117.21(c)(3) and (4) of this part up to 2 hours.",
+      "layer": "base",
+      "when": {
+        "op": "pre_takeoff_unforeseen",
+        "inputs": [
+          "scheduled_fdp_minutes",
+          "table_max_minutes"
+        ]
+      },
+      "then": {
+        "allow_extra_minutes": 120,
+        "citation": "14 CFR \u00a7 117.19(a)(1)"
+      },
+      "effect": "allow up to 2h beyond Table B/C before takeoff when unforeseen"
+    },
+    {
+      "id": "117.19.a.2",
+      "citation": "14 CFR \u00a7 117.19(a)(2)",
+      "verbatim_quote": "(2) An extension in the flight duty period under paragraph (a)(1) of this section of more than 30 minutes may occur only once prior to receiving a rest period described in \u00a7 117.25(b).",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.a.3",
+      "citation": "14 CFR \u00a7 117.19(a)(3)",
+      "verbatim_quote": "(3) A flight duty period cannot be extended under paragraph (a)(1) of this section if it causes a flightcrew member to exceed the cumulative flight duty period limits specified in 117.23(c).",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.a.4",
+      "citation": "14 CFR \u00a7 117.19(a)(4)",
+      "verbatim_quote": "(4) Each certificate holder must report to the Administrator within 10 days any flight duty period that exceeded the maximum flight duty period permitted in Tables B or C of this part by more than 30 minutes. The report must contain the following:",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.a.4.i",
+      "citation": "14 CFR \u00a7 117.19(a)(4)(i)",
+      "verbatim_quote": "(i) A description of the extended flight duty period and the circumstances surrounding the need for the extension; and",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.a.4.ii",
+      "citation": "14 CFR \u00a7 117.19(a)(4)(ii)",
+      "verbatim_quote": "(ii) If the circumstances giving rise to the extension were within the certificate holder's control, the corrective action(s) that the certificate holder intends to take to minimize the need for future extensions.",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.a.5",
+      "citation": "14 CFR \u00a7 117.19(a)(5)",
+      "verbatim_quote": "(5) Each certificate holder must implement the corrective action(s) reported in paragraph (a)(4) of this section within 30 days from the date of the extended flight duty period.",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.b",
+      "citation": "14 CFR \u00a7 117.19(b)",
+      "verbatim_quote": "(b) For augmented and unaugmented operations, if unforeseen operational circumstances arise after takeoff:",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.b.1",
+      "citation": "14 CFR \u00a7 117.19(b)(1)",
+      "verbatim_quote": "(1) The pilot in command and the certificate holder may extend maximum flight duty periods specified in Tables B or C of this part to the extent necessary to safely land the aircraft at the next destination airport or alternate airport, as appropriate.",
+      "layer": "base",
+      "when": {
+        "op": "post_takeoff_unforeseen",
+        "inputs": [
+          "scheduled_fdp_minutes",
+          "table_max_minutes"
+        ]
+      },
+      "then": {
+        "allow_to_land": true,
+        "citation": "14 CFR \u00a7 117.19(b)(1)"
+      },
+      "effect": "allow extension to land after takeoff when unforeseen"
+    },
+    {
+      "id": "117.19.b.2",
+      "citation": "14 CFR \u00a7 117.19(b)(2)",
+      "verbatim_quote": "(2) An extension of the flight duty period under paragraph (b)(1) of this section of more than 30 minutes may occur only once prior to receiving a rest period described in \u00a7 117.25(b).",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.b.3",
+      "citation": "14 CFR \u00a7 117.19(b)(3)",
+      "verbatim_quote": "(3) An extension taken under paragraph (b) of this section may exceed the cumulative flight duty period limits specified in 117.23(c).",
+      "layer": "base"
+    },
+    {
+      "id": "117.19.b.4",
+      "citation": "14 CFR \u00a7 117.19(b)(4)",
+      "verbatim_quote": "(4) Each certificate holder must report to the Administrator within 10 days any flight duty period that either exceeded the cumulative flight duty periods specified in \u00a7 117.23(c), or exceeded the maximum flight duty period limits permitted by Tables B or C of this part by more than 30 minutes. The report must contain a description of the circumstances surrounding the affected flight duty period.",
+      "layer": "base"
+    }
+  ],
+  "cross_references": [
+    {
+      "ref": "\u00a7 117.21",
+      "citation": "14 CFR \u00a7 117.21",
+      "resolved_text": "Reserve availability period limits referenced by 117.19(a)(1) combined FDP and reserve extension."
+    },
+    {
+      "ref": "\u00a7 117.23",
+      "citation": "14 CFR \u00a7 117.23",
+      "resolved_text": "Cumulative FDP limits in 117.23(c): pre-takeoff extensions may not exceed them, post-takeoff extensions may."
+    },
+    {
+      "ref": "\u00a7 117.25",
+      "citation": "14 CFR \u00a7 117.25",
+      "resolved_text": "Rest in 117.25(b) resets the once-before-rest extension allowance in 117.19(a)(2) and (b)(2)."
+    }
+  ]
+}
