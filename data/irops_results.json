@@ -1,0 +1,1056 @@
+[
+  {
+    "pairing_id": "P1",
+    "legal": false,
+    "trace": [
+      {
+        "rule_id": "CFR_14_117_13",
+        "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+        "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+        "derived": {
+          "acclimated": true,
+          "report_time": "0700",
+          "segments": 2,
+          "scheduled_fdp_minutes": 780,
+          "last_acclimated_time": "0700",
+          "theater_transition": false
+        },
+        "inputs": {
+          "report_time": "0700",
+          "segments": 2,
+          "acclimated": true,
+          "scheduled_fdp_minutes": 780
+        },
+        "result": {
+          "allowed": true,
+          "max_fdp_minutes": 840,
+          "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+          "limit_row": {
+            "start": 420,
+            "end": 719
+          }
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_3",
+        "citation": "14 CFR \u00a7 117.3",
+        "source_xml_hash": null,
+        "derived": {
+          "acclimated": true,
+          "theater_transition": false
+        },
+        "result": {
+          "ok": true,
+          "acclimated": true
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_23",
+        "citation": "14 CFR \u00a7 117.23",
+        "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+        "inputs": {
+          "events": [
+            {
+              "start": "2026-01-01T07:00",
+              "end": "2026-01-01T19:00",
+              "flight_time_hours": 5,
+              "fdp_hours": 12
+            }
+          ]
+        },
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "ok": true,
+              "max_sum": 5,
+              "threshold": 100,
+              "worst_window": [
+                "2025-12-04T19:00:00",
+                "2026-01-01T19:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(1)",
+              "id": "ft_672"
+            },
+            {
+              "ok": true,
+              "max_sum": 5,
+              "threshold": 1000,
+              "worst_window": [
+                "2025-01-01T19:00:00",
+                "2026-01-01T19:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(2)",
+              "id": "ft_365d"
+            },
+            {
+              "ok": true,
+              "max_sum": 12,
+              "threshold": 60,
+              "worst_window": [
+                "2025-12-25T19:00:00",
+                "2026-01-01T19:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(1)",
+              "id": "fdp_168"
+            },
+            {
+              "ok": true,
+              "max_sum": 12,
+              "threshold": 190,
+              "worst_window": [
+                "2025-12-04T19:00:00",
+                "2026-01-01T19:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(2)",
+              "id": "fdp_672"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "rest_blocks": [
+            {
+              "start": "2026-01-01T19:00",
+              "end": "2026-01-02T05:00"
+            }
+          ]
+        },
+        "result": {
+          "ok": false,
+          "checks": [
+            {
+              "ok": false,
+              "min_gap_hours": 30,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T19:00",
+                    "end": "2026-01-02T05:00"
+                  },
+                  "duration_hours": 10.0
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(b)",
+              "id": "rest_30h_168"
+            },
+            {
+              "ok": true,
+              "min_gap_hours": 10,
+              "short_blocks": [],
+              "citation": "14 CFR \u00a7 117.25(e)",
+              "id": "rest_10h_sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "derived_crew_state": {
+      "acclimated": false,
+      "last_acclimated_time": "0700",
+      "segments": 1,
+      "scheduled_fdp_minutes": 720,
+      "report_time": "0700",
+      "theater_transition": false,
+      "deadhead_minutes": 0
+    }
+  },
+  {
+    "pairing_id": "P2",
+    "legal": false,
+    "trace": [
+      {
+        "rule_id": "CFR_14_117_13",
+        "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+        "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+        "derived": {
+          "acclimated": true,
+          "report_time": "0700",
+          "segments": 1,
+          "scheduled_fdp_minutes": 900,
+          "last_acclimated_time": "0700",
+          "theater_transition": false
+        },
+        "inputs": {
+          "report_time": "0700",
+          "segments": 1,
+          "acclimated": true,
+          "scheduled_fdp_minutes": 900
+        },
+        "result": {
+          "allowed": false,
+          "max_fdp_minutes": 840,
+          "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+          "limit_row": {
+            "start": 420,
+            "end": 719
+          }
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_3",
+        "citation": "14 CFR \u00a7 117.3",
+        "source_xml_hash": null,
+        "derived": {
+          "acclimated": true,
+          "theater_transition": false
+        },
+        "result": {
+          "ok": true,
+          "acclimated": true
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_23",
+        "citation": "14 CFR \u00a7 117.23",
+        "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+        "inputs": {
+          "events": [
+            {
+              "start": "2026-01-01T07:00",
+              "end": "2026-01-01T21:00",
+              "flight_time_hours": 5,
+              "fdp_hours": 14
+            }
+          ]
+        },
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "ok": true,
+              "max_sum": 5,
+              "threshold": 100,
+              "worst_window": [
+                "2025-12-04T21:00:00",
+                "2026-01-01T21:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(1)",
+              "id": "ft_672"
+            },
+            {
+              "ok": true,
+              "max_sum": 5,
+              "threshold": 1000,
+              "worst_window": [
+                "2025-01-01T21:00:00",
+                "2026-01-01T21:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(2)",
+              "id": "ft_365d"
+            },
+            {
+              "ok": true,
+              "max_sum": 14,
+              "threshold": 60,
+              "worst_window": [
+                "2025-12-25T21:00:00",
+                "2026-01-01T21:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(1)",
+              "id": "fdp_168"
+            },
+            {
+              "ok": true,
+              "max_sum": 14,
+              "threshold": 190,
+              "worst_window": [
+                "2025-12-04T21:00:00",
+                "2026-01-01T21:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(2)",
+              "id": "fdp_672"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "rest_blocks": [
+            {
+              "start": "2026-01-01T21:00",
+              "end": "2026-01-02T05:00"
+            }
+          ]
+        },
+        "result": {
+          "ok": false,
+          "checks": [
+            {
+              "ok": false,
+              "min_gap_hours": 30,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T21:00",
+                    "end": "2026-01-02T05:00"
+                  },
+                  "duration_hours": 8.0
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(b)",
+              "id": "rest_30h_168"
+            },
+            {
+              "ok": false,
+              "min_gap_hours": 10,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T21:00",
+                    "end": "2026-01-02T05:00"
+                  },
+                  "duration_hours": 8.0
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(e)",
+              "id": "rest_10h_sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "derived_crew_state": {
+      "acclimated": false,
+      "last_acclimated_time": "0700",
+      "segments": 1,
+      "scheduled_fdp_minutes": 840,
+      "report_time": "0700",
+      "theater_transition": false,
+      "deadhead_minutes": 0
+    }
+  },
+  {
+    "pairing_id": "P3",
+    "legal": false,
+    "trace": [
+      {
+        "rule_id": "CFR_14_117_13",
+        "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+        "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+        "derived": {
+          "acclimated": false,
+          "report_time": "0800",
+          "segments": 2,
+          "scheduled_fdp_minutes": 720,
+          "last_acclimated_time": "2300",
+          "theater_transition": true
+        },
+        "inputs": {
+          "report_time": "0800",
+          "segments": 2,
+          "acclimated": false,
+          "scheduled_fdp_minutes": 720
+        },
+        "result": {
+          "allowed": false,
+          "max_fdp_minutes": 570,
+          "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+          "limit_row": {
+            "start": 1380,
+            "end": 1439
+          }
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_3",
+        "citation": "14 CFR \u00a7 117.3",
+        "source_xml_hash": null,
+        "derived": {
+          "acclimated": false,
+          "theater_transition": true
+        },
+        "result": {
+          "ok": true,
+          "acclimated": false
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_23",
+        "citation": "14 CFR \u00a7 117.23",
+        "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+        "inputs": {
+          "events": [
+            {
+              "start": "2026-01-01T08:00",
+              "end": "2026-01-01T20:00",
+              "flight_time_hours": 6,
+              "fdp_hours": 12,
+              "origin_lon": -118,
+              "dest_lon": 10,
+              "segments": 2
+            }
+          ]
+        },
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "ok": true,
+              "max_sum": 6,
+              "threshold": 100,
+              "worst_window": [
+                "2025-12-04T20:00:00",
+                "2026-01-01T20:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(1)",
+              "id": "ft_672"
+            },
+            {
+              "ok": true,
+              "max_sum": 6,
+              "threshold": 1000,
+              "worst_window": [
+                "2025-01-01T20:00:00",
+                "2026-01-01T20:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(2)",
+              "id": "ft_365d"
+            },
+            {
+              "ok": true,
+              "max_sum": 12,
+              "threshold": 60,
+              "worst_window": [
+                "2025-12-25T20:00:00",
+                "2026-01-01T20:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(1)",
+              "id": "fdp_168"
+            },
+            {
+              "ok": true,
+              "max_sum": 12,
+              "threshold": 190,
+              "worst_window": [
+                "2025-12-04T20:00:00",
+                "2026-01-01T20:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(2)",
+              "id": "fdp_672"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "rest_blocks": [
+            {
+              "start": "2026-01-01T20:00",
+              "end": "2026-01-02T06:00"
+            }
+          ]
+        },
+        "result": {
+          "ok": false,
+          "checks": [
+            {
+              "ok": false,
+              "min_gap_hours": 30,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T20:00",
+                    "end": "2026-01-02T06:00"
+                  },
+                  "duration_hours": 10.0
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(b)",
+              "id": "rest_30h_168"
+            },
+            {
+              "ok": true,
+              "min_gap_hours": 10,
+              "short_blocks": [],
+              "citation": "14 CFR \u00a7 117.25(e)",
+              "id": "rest_10h_sleep"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25(d)",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "theater_transition": true
+        },
+        "result": {
+          "ok": false
+        }
+      }
+    ],
+    "derived_crew_state": {
+      "acclimated": false,
+      "last_acclimated_time": "0800",
+      "segments": 2,
+      "scheduled_fdp_minutes": 720,
+      "report_time": "0800",
+      "theater_transition": true,
+      "deadhead_minutes": 0
+    }
+  },
+  {
+    "pairing_id": "P4",
+    "legal": false,
+    "trace": [
+      {
+        "rule_id": "CFR_14_117_13",
+        "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+        "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+        "derived": {
+          "acclimated": true,
+          "report_time": "0700",
+          "segments": 1,
+          "scheduled_fdp_minutes": 600,
+          "last_acclimated_time": "0700",
+          "theater_transition": false
+        },
+        "inputs": {
+          "report_time": "0700",
+          "segments": 1,
+          "acclimated": true,
+          "scheduled_fdp_minutes": 600
+        },
+        "result": {
+          "allowed": true,
+          "max_fdp_minutes": 840,
+          "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+          "limit_row": {
+            "start": 420,
+            "end": 719
+          }
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_3",
+        "citation": "14 CFR \u00a7 117.3",
+        "source_xml_hash": null,
+        "derived": {
+          "acclimated": true,
+          "theater_transition": false
+        },
+        "result": {
+          "ok": true,
+          "acclimated": true
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25(g)",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "deadhead_minutes": 180
+        },
+        "result": {
+          "ok": true,
+          "note": "rest equal to deadhead length required"
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_23",
+        "citation": "14 CFR \u00a7 117.23",
+        "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+        "inputs": {
+          "events": [
+            {
+              "start": "2026-01-01T07:00",
+              "end": "2026-01-01T09:00",
+              "flight_time_hours": 2,
+              "fdp_hours": 2,
+              "segments": 1
+            },
+            {
+              "start": "2026-01-01T09:00",
+              "end": "2026-01-01T12:00",
+              "deadhead": true,
+              "flight_time_hours": 0,
+              "fdp_hours": 3
+            }
+          ]
+        },
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "ok": true,
+              "max_sum": 2,
+              "threshold": 100,
+              "worst_window": [
+                "2025-12-04T09:00:00",
+                "2026-01-01T09:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(1)",
+              "id": "ft_672"
+            },
+            {
+              "ok": true,
+              "max_sum": 2,
+              "threshold": 1000,
+              "worst_window": [
+                "2025-01-01T09:00:00",
+                "2026-01-01T09:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(2)",
+              "id": "ft_365d"
+            },
+            {
+              "ok": true,
+              "max_sum": 5,
+              "threshold": 60,
+              "worst_window": [
+                "2025-12-25T12:00:00",
+                "2026-01-01T12:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(1)",
+              "id": "fdp_168"
+            },
+            {
+              "ok": true,
+              "max_sum": 5,
+              "threshold": 190,
+              "worst_window": [
+                "2025-12-04T12:00:00",
+                "2026-01-01T12:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(2)",
+              "id": "fdp_672"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "rest_blocks": [
+            {
+              "start": "2026-01-01T12:00",
+              "end": "2026-01-01T22:00"
+            }
+          ]
+        },
+        "result": {
+          "ok": false,
+          "checks": [
+            {
+              "ok": false,
+              "min_gap_hours": 30,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T12:00",
+                    "end": "2026-01-01T22:00"
+                  },
+                  "duration_hours": 10.0
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(b)",
+              "id": "rest_30h_168"
+            },
+            {
+              "ok": true,
+              "min_gap_hours": 10,
+              "short_blocks": [],
+              "citation": "14 CFR \u00a7 117.25(e)",
+              "id": "rest_10h_sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "derived_crew_state": {
+      "acclimated": false,
+      "last_acclimated_time": "0700",
+      "segments": 1,
+      "scheduled_fdp_minutes": 300,
+      "report_time": "0700",
+      "theater_transition": false,
+      "deadhead_minutes": 180
+    }
+  },
+  {
+    "pairing_id": "P5",
+    "legal": false,
+    "trace": [
+      {
+        "rule_id": "CFR_14_117_13",
+        "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+        "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+        "derived": {
+          "acclimated": true,
+          "report_time": "0700",
+          "segments": 1,
+          "scheduled_fdp_minutes": 480,
+          "last_acclimated_time": "0700",
+          "theater_transition": false
+        },
+        "inputs": {
+          "report_time": "0700",
+          "segments": 1,
+          "acclimated": true,
+          "scheduled_fdp_minutes": 480
+        },
+        "result": {
+          "allowed": true,
+          "max_fdp_minutes": 840,
+          "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+          "limit_row": {
+            "start": 420,
+            "end": 719
+          }
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_3",
+        "citation": "14 CFR \u00a7 117.3",
+        "source_xml_hash": null,
+        "derived": {
+          "acclimated": true,
+          "theater_transition": false
+        },
+        "result": {
+          "ok": true,
+          "acclimated": true
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_23",
+        "citation": "14 CFR \u00a7 117.23",
+        "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+        "inputs": {
+          "events": [
+            {
+              "start": "2026-01-01T07:00",
+              "end": "2026-01-01T15:00",
+              "flight_time_hours": 4,
+              "fdp_hours": 8
+            }
+          ]
+        },
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "ok": true,
+              "max_sum": 4,
+              "threshold": 100,
+              "worst_window": [
+                "2025-12-04T15:00:00",
+                "2026-01-01T15:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(1)",
+              "id": "ft_672"
+            },
+            {
+              "ok": true,
+              "max_sum": 4,
+              "threshold": 1000,
+              "worst_window": [
+                "2025-01-01T15:00:00",
+                "2026-01-01T15:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(2)",
+              "id": "ft_365d"
+            },
+            {
+              "ok": true,
+              "max_sum": 8,
+              "threshold": 60,
+              "worst_window": [
+                "2025-12-25T15:00:00",
+                "2026-01-01T15:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(1)",
+              "id": "fdp_168"
+            },
+            {
+              "ok": true,
+              "max_sum": 8,
+              "threshold": 190,
+              "worst_window": [
+                "2025-12-04T15:00:00",
+                "2026-01-01T15:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(2)",
+              "id": "fdp_672"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "rest_blocks": [
+            {
+              "start": "2026-01-01T15:00",
+              "end": "2026-01-01T20:00"
+            },
+            {
+              "start": "2026-01-01T20:30",
+              "end": "2026-01-02T06:00"
+            }
+          ]
+        },
+        "result": {
+          "ok": false,
+          "checks": [
+            {
+              "ok": false,
+              "min_gap_hours": 30,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T15:00",
+                    "end": "2026-01-01T20:00"
+                  },
+                  "duration_hours": 5.0
+                },
+                {
+                  "block": {
+                    "start": "2026-01-01T20:30",
+                    "end": "2026-01-02T06:00"
+                  },
+                  "duration_hours": 9.5
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(b)",
+              "id": "rest_30h_168"
+            },
+            {
+              "ok": false,
+              "min_gap_hours": 10,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T15:00",
+                    "end": "2026-01-01T20:00"
+                  },
+                  "duration_hours": 5.0
+                },
+                {
+                  "block": {
+                    "start": "2026-01-01T20:30",
+                    "end": "2026-01-02T06:00"
+                  },
+                  "duration_hours": 9.5
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(e)",
+              "id": "rest_10h_sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "derived_crew_state": {
+      "acclimated": false,
+      "last_acclimated_time": "0700",
+      "segments": 1,
+      "scheduled_fdp_minutes": 480,
+      "report_time": "0700",
+      "theater_transition": false,
+      "deadhead_minutes": 0
+    }
+  },
+  {
+    "pairing_id": "P6",
+    "legal": false,
+    "trace": [
+      {
+        "rule_id": "CFR_14_117_13",
+        "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+        "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+        "derived": {
+          "acclimated": true,
+          "report_time": "0600",
+          "segments": 3,
+          "scheduled_fdp_minutes": 720,
+          "last_acclimated_time": "0600",
+          "theater_transition": false
+        },
+        "inputs": {
+          "report_time": "0600",
+          "segments": 3,
+          "acclimated": true,
+          "scheduled_fdp_minutes": 720
+        },
+        "result": {
+          "allowed": true,
+          "max_fdp_minutes": 720,
+          "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117",
+          "limit_row": {
+            "start": 360,
+            "end": 419
+          }
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_3",
+        "citation": "14 CFR \u00a7 117.3",
+        "source_xml_hash": null,
+        "derived": {
+          "acclimated": true,
+          "theater_transition": false
+        },
+        "result": {
+          "ok": true,
+          "acclimated": true
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_23",
+        "citation": "14 CFR \u00a7 117.23",
+        "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+        "inputs": {
+          "events": [
+            {
+              "start": "2026-01-01T06:00",
+              "end": "2026-01-01T18:00",
+              "flight_time_hours": 4,
+              "fdp_hours": 12,
+              "segments": 2
+            },
+            {
+              "start": "2026-01-02T08:00",
+              "end": "2026-01-02T16:00",
+              "flight_time_hours": 3,
+              "fdp_hours": 8,
+              "segments": 1
+            },
+            {
+              "start": "2026-01-03T09:00",
+              "end": "2026-01-03T17:00",
+              "flight_time_hours": 3,
+              "fdp_hours": 8,
+              "segments": 1
+            }
+          ]
+        },
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "ok": true,
+              "max_sum": 10,
+              "threshold": 100,
+              "worst_window": [
+                "2025-12-06T17:00:00",
+                "2026-01-03T17:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(1)",
+              "id": "ft_672"
+            },
+            {
+              "ok": true,
+              "max_sum": 10,
+              "threshold": 1000,
+              "worst_window": [
+                "2025-01-03T17:00:00",
+                "2026-01-03T17:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(b)(2)",
+              "id": "ft_365d"
+            },
+            {
+              "ok": true,
+              "max_sum": 28,
+              "threshold": 60,
+              "worst_window": [
+                "2025-12-27T17:00:00",
+                "2026-01-03T17:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(1)",
+              "id": "fdp_168"
+            },
+            {
+              "ok": true,
+              "max_sum": 28,
+              "threshold": 190,
+              "worst_window": [
+                "2025-12-06T17:00:00",
+                "2026-01-03T17:00:00"
+              ],
+              "citation": "14 CFR \u00a7 117.23(c)(2)",
+              "id": "fdp_672"
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": "CFR_14_117_25",
+        "citation": "14 CFR \u00a7 117.25",
+        "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+        "inputs": {
+          "rest_blocks": [
+            {
+              "start": "2026-01-01T18:00",
+              "end": "2026-01-02T07:00"
+            },
+            {
+              "start": "2026-01-02T16:00",
+              "end": "2026-01-03T08:00"
+            }
+          ]
+        },
+        "result": {
+          "ok": false,
+          "checks": [
+            {
+              "ok": false,
+              "min_gap_hours": 30,
+              "short_blocks": [
+                {
+                  "block": {
+                    "start": "2026-01-01T18:00",
+                    "end": "2026-01-02T07:00"
+                  },
+                  "duration_hours": 13.0
+                },
+                {
+                  "block": {
+                    "start": "2026-01-02T16:00",
+                    "end": "2026-01-03T08:00"
+                  },
+                  "duration_hours": 16.0
+                }
+              ],
+              "citation": "14 CFR \u00a7 117.25(b)",
+              "id": "rest_30h_168"
+            },
+            {
+              "ok": true,
+              "min_gap_hours": 10,
+              "short_blocks": [],
+              "citation": "14 CFR \u00a7 117.25(e)",
+              "id": "rest_10h_sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "derived_crew_state": {
+      "acclimated": false,
+      "last_acclimated_time": "0600",
+      "segments": 4,
+      "scheduled_fdp_minutes": 1680,
+      "report_time": "0600",
+      "theater_transition": false,
+      "deadhead_minutes": 0
+    }
+  }
+]

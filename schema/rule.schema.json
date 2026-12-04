@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://translaterules/schema/rule.json",
+  "title": "Compiled CFR Rule",
+  "type": "object",
+  "required": ["rule_id", "citation", "title", "source", "fetched_date", "inputs", "outputs", "tables", "clauses"],
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": {"type": "string", "pattern": "^[A-Z0-9_]+$"},
+    "citation": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "fetched_date": {"type": "string", "format": "date"},
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/field"}
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/field"}
+    },
+    "tables": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/table"}
+    },
+    "clauses": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/clause"}
+    },
+    "precedence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/precedence_rule"}
+    },
+    "temporal_checks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/temporal_check"}
+    },
+    "cross_references": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/crossref"}
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "time": {"const": "minutes"},
+        "clock": {"enum": ["local_acclimated_HHMM", "UTC"]},
+        "distance": {"const": "nautical_miles"}
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": ["name", "type", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"enum": ["integer", "number", "boolean", "string"]},
+        "unit": {"type": "string"},
+        "required": {"type": "boolean", "default": true},
+        "description": {"type": "string"},
+        "enum": {"type": "array"}
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["id", "citation", "verbatim_quote", "name", "axes", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "citation": {"type": "string"},
+        "verbatim_quote": {"type": "string", "minLength": 1},
+        "name": {"type": "string"},
+        "axes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/axis"}
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/row"}
+        }
+      }
+    },
+    "axis": {
+      "type": "object",
+      "required": ["name", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "unit": {"type": "string"},
+        "values": {"type": "array"}
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": ["key", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {},
+        "values": {"type": "object"}
+      }
+    },
+    "clause": {
+      "type": "object",
+      "required": ["id", "citation", "verbatim_quote"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "layer": {"enum": ["base", "override"], "default": "base"},
+        "overrides": {"type": "string"},
+        "citation": {"type": "string"},
+        "verbatim_quote": {"type": "string", "minLength": 1},
+        "when": {"type": "object"},
+        "then": {"type": "object"},
+        "effect": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "precedence_rule": {
+      "type": "object",
+      "required": ["override", "base", "condition"],
+      "additionalProperties": false,
+      "properties": {
+        "override": {"type": "string"},
+        "base": {"type": "string"},
+        "condition": {"type": "string"},
+        "citation": {"type": "string"}
+      }
+    },
+    "temporal_check": {
+      "type": "object",
+      "required": ["id", "type", "citation", "verbatim_quote"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"enum": ["rolling_sum", "min_rest_gap"]},
+        "citation": {"type": "string"},
+        "verbatim_quote": {"type": "string", "minLength": 1},
+        "field": {"type": "string"},
+        "window_hours": {"type": "integer"},
+        "threshold": {"type": "number"},
+        "unit": {"type": "string"},
+        "min_gap_hours": {"type": "number"},
+        "within_hours": {"type": "integer"},
+        "condition": {"type": "string"}
+      }
+    },
+    "crossref": {
+      "type": "object",
+      "required": ["ref", "resolved_text", "citation"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {"type": "string"},
+        "citation": {"type": "string"},
+        "resolved_text": {"type": "string"}
+      }
+    }
+  }
+}

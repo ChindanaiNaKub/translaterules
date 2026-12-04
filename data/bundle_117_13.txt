@@ -1,0 +1,29 @@
+SECTION: § 117.13 Flight duty period: Unaugmented operations.
+CITATION: 14 CFR § 117.13
+
+(a) Except as provided for in § 117.15, no certificate holder may assign and no flightcrew member may accept an assignment for an unaugmented flight operation if the scheduled flight duty period will exceed the limits in Table B of this part.
+(b) If the flightcrew member is not acclimated:
+(1) The maximum flight duty period in Table B of this part is reduced by 30 minutes.
+(2) The applicable flight duty period is based on the local time at the theater in which the flightcrew member was last acclimated.
+
+TABLE: Table B to Part 117—Flight Duty Period: Unaugmented Operations
+HEADERS: Scheduled time of start (acclimated time) | 1 | 2 | 3 | 4 | 5 | 6 | 7 +
+ROW: 0000-0359 -> 1=9 | 2=9 | 3=9 | 4=9 | 5=9 | 6=9 | 7 +=9
+ROW: 0400-0459 -> 1=10 | 2=10 | 3=10 | 4=10 | 5=9 | 6=9 | 7 +=9
+ROW: 0500-0559 -> 1=12 | 2=12 | 3=12 | 4=12 | 5=11.5 | 6=11 | 7 +=10.5
+ROW: 0600-0659 -> 1=13 | 2=13 | 3=12 | 4=12 | 5=11.5 | 6=11 | 7 +=10.5
+ROW: 0700-1159 -> 1=14 | 2=14 | 3=13 | 4=13 | 5=12.5 | 6=12 | 7 +=11.5
+ROW: 1200-1259 -> 1=13 | 2=13 | 3=13 | 4=13 | 5=12.5 | 6=12 | 7 +=11.5
+ROW: 1300-1659 -> 1=12 | 2=12 | 3=12 | 4=12 | 5=11.5 | 6=11 | 7 +=10.5
+ROW: 1700-2159 -> 1=12 | 2=12 | 3=11 | 4=11 | 5=10 | 6=9 | 7 +=9
+ROW: 2200-2259 -> 1=11 | 2=11 | 3=10 | 4=10 | 5=9 | 6=9 | 7 +=9
+ROW: 2300-2359 -> 1=10 | 2=10 | 3=10 | 4=9 | 5=9 | 6=9 | 7 +=9
+
+CROSS-REF 117.15: § 117.15 Flight duty period: Split duty.
+  For an unaugmented operation only, if a flightcrew member is provided with a rest opportunity (an opportunity to sleep) in a suitable accommodation during his or her flight duty period, the time that the flightcrew member spends in the suitable accommodation is not part of that flightcrew member's flight duty period if all of the following conditions are met:
+  (a) The rest opportunity is provided between the hours of 22:00 and 05:00 local time.
+  (b) The time spent in the suitable accommodation is at least 3 hours, measured from the time that the flightcrew member reaches the suitable accommodation.
+  (c) The rest opportunity is scheduled before the beginning of the flight duty period in which that rest opportunity is taken.
+  (d) The rest opportunity that the flightcrew member is actually provided may not be less than the rest opportunity that was scheduled.
+  (e) The rest opportunity is not provided until the first segment of the flight duty period has been completed.
+  (f) The combined time of the flight duty period and the rest opportunity provided in this section does not exceed 14 hours.

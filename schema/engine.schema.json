@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://translaterules/schema/engine.json",
+  "title": "IROPS Engine Rule Pack",
+  "type": "object",
+  "required": ["pack_id", "rule_id", "version", "limits", "modifiers"],
+  "additionalProperties": false,
+  "properties": {
+    "pack_id": {"type": "string"},
+    "rule_id": {"type": "string"},
+    "version": {"type": "string"},
+    "citation_root": {"type": "string"},
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["report_time_start", "report_time_end", "segments", "max_fdp_minutes", "citation"],
+        "properties": {
+          "report_time_start": {"type": "integer", "minimum": 0, "maximum": 1439},
+          "report_time_end": {"type": "integer", "minimum": 0, "maximum": 1439},
+          "segments": {"type": "integer", "minimum": 1},
+          "max_fdp_minutes": {"type": "integer", "minimum": 0},
+          "citation": {"type": "string"}
+        }
+      }
+    },
+    "modifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "delta_minutes", "citation"],
+        "properties": {
+          "name": {"type": "string"},
+          "delta_minutes": {"type": "integer"},
+          "citation": {"type": "string"},
+          "condition": {"type": "string"}
+        }
+      }
+    },
+    "extensions": {"type": "array", "items": {"type": "object"}},
+    "cumulative": {"type": "array", "items": {"type": "object"}},
+    "temporal_checks": {"type": "array", "items": {"type": "object"}}
+  }
+}

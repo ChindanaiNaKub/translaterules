@@ -1,0 +1,12 @@
+{
+  "rule_id": "CFR_14_117_13",
+  "citation_root": "14 CFR \u00a7 117.13",
+  "checks": "all passed",
+  "boundary_tests_passed": "15/15",
+  "reverse_translation": "For unaugmented operations, no certificate holder may assign and no flightcrew member may accept an assignment if the scheduled flight duty period exceeds the limits in Table B (14 CFR 117.13(a)). If not acclimated, reduce the Table B maximum by 30 minutes and base the applicable period on local time at the theater last acclimated (14 CFR 117.13(b)).",
+  "source_citations": [
+    "14 CFR \u00a7 117.13(a)",
+    "14 CFR \u00a7 117.13(b)(1)",
+    "14 CFR \u00a7 117.13(b)(2)"
+  ]
+}

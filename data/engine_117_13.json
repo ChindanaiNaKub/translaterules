@@ -1,0 +1,508 @@
+{
+  "pack_id": "CFR_14_117_13_ENGINE",
+  "rule_id": "CFR_14_117_13",
+  "version": "2026-12-02",
+  "citation_root": "14 CFR \u00a7 117.13",
+  "limits": [
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 1,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 2,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 3,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 4,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 5,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 6,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 0,
+      "report_time_end": 239,
+      "segments": 7,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 1,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 2,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 3,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 4,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 5,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 6,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 240,
+      "report_time_end": 299,
+      "segments": 7,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 1,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 2,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 3,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 4,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 5,
+      "max_fdp_minutes": 690,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 6,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 300,
+      "report_time_end": 359,
+      "segments": 7,
+      "max_fdp_minutes": 630,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 1,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 2,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 3,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 4,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 5,
+      "max_fdp_minutes": 690,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 6,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 360,
+      "report_time_end": 419,
+      "segments": 7,
+      "max_fdp_minutes": 630,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 1,
+      "max_fdp_minutes": 840,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 2,
+      "max_fdp_minutes": 840,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 3,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 4,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 5,
+      "max_fdp_minutes": 750,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 6,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 420,
+      "report_time_end": 719,
+      "segments": 7,
+      "max_fdp_minutes": 690,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 1,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 2,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 3,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 4,
+      "max_fdp_minutes": 780,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 5,
+      "max_fdp_minutes": 750,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 6,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 720,
+      "report_time_end": 779,
+      "segments": 7,
+      "max_fdp_minutes": 690,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 1,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 2,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 3,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 4,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 5,
+      "max_fdp_minutes": 690,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 6,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 780,
+      "report_time_end": 1019,
+      "segments": 7,
+      "max_fdp_minutes": 630,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 1,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 2,
+      "max_fdp_minutes": 720,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 3,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 4,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 5,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 6,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1020,
+      "report_time_end": 1319,
+      "segments": 7,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 1,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 2,
+      "max_fdp_minutes": 660,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 3,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 4,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 5,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 6,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1320,
+      "report_time_end": 1379,
+      "segments": 7,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 1,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 2,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 3,
+      "max_fdp_minutes": 600,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 4,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 5,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 6,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    },
+    {
+      "report_time_start": 1380,
+      "report_time_end": 1439,
+      "segments": 7,
+      "max_fdp_minutes": 540,
+      "citation": "14 CFR \u00a7 117.13(a); Table B to Part 117"
+    }
+  ],
+  "modifiers": [
+    {
+      "name": "not_acclimated",
+      "delta_minutes": -30,
+      "citation": "14 CFR \u00a7 117.13(b)(1)",
+      "condition": "acclimated == false"
+    }
+  ],
+  "extensions": [],
+  "cumulative": []
+}

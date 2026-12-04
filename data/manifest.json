@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "117.3": {
+      "approved": false,
+      "source_xml_hash": "d89a1f1dbd43846294c32b904badddba4913b02f12e1324d09806a44ce06fbbf"
+    },
+    "117.13": {
+      "approved": true,
+      "compiled_hash": "268d2725ad58905d46770731a78902e3c8df43ea2ea97d238a94a31b4f73a15c",
+      "source_xml_hash": "29c7406d6761715c80aa8a3100278ffb073b8457a7914f14ce9b25752b47b0fb",
+      "signoff_hash": "c49570cec5d9807a91351fa3ae37b719e0ee922489097a2c7e44bdacbf1092be"
+    },
+    "117.19": {
+      "approved": false,
+      "source_xml_hash": "af7448a4ca0d011e0aad2d2e91b3f99e9099d6c33e74b477a501929c2f54b163"
+    },
+    "117.23": {
+      "approved": true,
+      "compiled_hash": "fa305e6ef8b377b44c54f5f17f97f546559d8eb6a562bdc02e23c76db74ecc5e",
+      "source_xml_hash": "372d185c18ff8be0b1e3af144c05bdcb2fd79a37ea4caf5dcc1a2be35d8b4175",
+      "signoff_hash": "55fc19dc63f2f3a23bcebdba4d4130793da8f82fb269ae7272103e5d99856659"
+    },
+    "117.25": {
+      "approved": true,
+      "compiled_hash": "08919e0201d517f9d7be7a60c76f0f8b7b6c1a838858e02a9a4b0ad1ff6ff409",
+      "source_xml_hash": "416bfa0fe0b29fd240d047d40e4182f63d26cbe0890c73d363c7aa1508471d75",
+      "signoff_hash": "3fb533f4ae556bcd8fa911cef84c573b17b30060f11bff715f39eef1dae660b3"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "rule_id": "CFR_14_117_23",
+  "citation": "14 CFR \u00a7 117.23",
+  "title": "Cumulative limitations",
+  "source": "eCFR title 14 part 117",
+  "fetched_date": "2026-12-02",
+  "units": {
+    "time": "minutes",
+    "clock": "UTC",
+    "distance": "nautical_miles"
+  },
+  "inputs": [
+    {
+      "name": "events",
+      "type": "string",
+      "unit": "list",
+      "required": true,
+      "description": "Crew duty events"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "legal",
+      "type": "boolean",
+      "unit": "flag",
+      "description": "Whether cumulative limits respected"
+    }
+  ],
+  "tables": [],
+  "clauses": [
+    {
+      "id": "117.23.a",
+      "citation": "14 CFR \u00a7 117.23(a)",
+      "verbatim_quote": "(a) The limitations of this section include all flying by flightcrew members on behalf of any certificate holder or 91K Program Manager during the applicable periods.",
+      "layer": "base"
+    },
+    {
+      "id": "117.23.b",
+      "citation": "14 CFR \u00a7 117.23(b)",
+      "verbatim_quote": "(b) No certificate holder may schedule and no flightcrew member may accept an assignment if the flightcrew member's total flight time will exceed the following:",
+      "layer": "base"
+    },
+    {
+      "id": "117.23.b.1",
+      "citation": "14 CFR \u00a7 117.23(b)(1)",
+      "verbatim_quote": "(1) 100 hours in any 672 consecutive hours or",
+      "layer": "base"
+    },
+    {
+      "id": "117.23.b.2",
+      "citation": "14 CFR \u00a7 117.23(b)(2)",
+      "verbatim_quote": "(2) 1,000 hours in any 365 consecutive calendar day period.",
+      "layer": "base"
+    },
+    {
+      "id": "117.23.c",
+      "citation": "14 CFR \u00a7 117.23(c)",
+      "verbatim_quote": "(c) No certificate holder may schedule and no flightcrew member may accept an assignment if the flightcrew member's total Flight Duty Period will exceed:",
+      "layer": "base"
+    },
+    {
+      "id": "117.23.c.1",
+      "citation": "14 CFR \u00a7 117.23(c)(1)",
+      "verbatim_quote": "(1) 60 flight duty period hours in any 168 consecutive hours or",
+      "layer": "base"
+    },
+    {
+      "id": "117.23.c.2",
+      "citation": "14 CFR \u00a7 117.23(c)(2)",
+      "verbatim_quote": "(2) 190 flight duty period hours in any 672 consecutive hours.",
+      "layer": "base"
+    }
+  ],
+  "temporal_checks": [
+    {
+      "id": "ft_672",
+      "type": "rolling_sum",
+      "citation": "14 CFR \u00a7 117.23(b)(1)",
+      "verbatim_quote": "(1) 100 hours in any 672 consecutive hours or",
+      "field": "flight_time_hours",
+      "window_hours": 672,
+      "threshold": 100,
+      "unit": "hours"
+    },
+    {
+      "id": "ft_365d",
+      "type": "rolling_sum",
+      "citation": "14 CFR \u00a7 117.23(b)(2)",
+      "verbatim_quote": "(2) 1,000 hours in any 365 consecutive calendar day period.",
+      "field": "flight_time_hours",
+      "window_hours": 8760,
+      "threshold": 1000,
+      "unit": "hours"
+    },
+    {
+      "id": "fdp_168",
+      "type": "rolling_sum",
+      "citation": "14 CFR \u00a7 117.23(c)(1)",
+      "verbatim_quote": "(1) 60 flight duty period hours in any 168 consecutive hours or",
+      "field": "fdp_hours",
+      "window_hours": 168,
+      "threshold": 60,
+      "unit": "hours"
+    },
+    {
+      "id": "fdp_672",
+      "type": "rolling_sum",
+      "citation": "14 CFR \u00a7 117.23(c)(2)",
+      "verbatim_quote": "(2) 190 flight duty period hours in any 672 consecutive hours.",
+      "field": "fdp_hours",
+      "window_hours": 672,
+      "threshold": 190,
+      "unit": "hours"
+    }
+  ],
+  "cross_references": []
+}

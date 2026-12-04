@@ -1,0 +1,509 @@
+{
+  "section": {
+    "citation": "117.19",
+    "heading": "§ 117.19 Flight duty period extensions.",
+    "paragraphs": [
+      "(a) For augmented and unaugmented operations, if unforeseen operational circumstances arise prior to takeoff:",
+      "(1) The pilot in command and the certificate holder may extend the maximum flight duty period permitted in Tables B or C of this part up to 2 hours. The pilot in command and the certificate holder may also extend the maximum combined flight duty period and reserve availability period limits specified in § 117.21(c)(3) and (4) of this part up to 2 hours.",
+      "(2) An extension in the flight duty period under paragraph (a)(1) of this section of more than 30 minutes may occur only once prior to receiving a rest period described in § 117.25(b).",
+      "(3) A flight duty period cannot be extended under paragraph (a)(1) of this section if it causes a flightcrew member to exceed the cumulative flight duty period limits specified in 117.23(c).",
+      "(4) Each certificate holder must report to the Administrator within 10 days any flight duty period that exceeded the maximum flight duty period permitted in Tables B or C of this part by more than 30 minutes. The report must contain the following:",
+      "(i) A description of the extended flight duty period and the circumstances surrounding the need for the extension; and",
+      "(ii) If the circumstances giving rise to the extension were within the certificate holder's control, the corrective action(s) that the certificate holder intends to take to minimize the need for future extensions.",
+      "(5) Each certificate holder must implement the corrective action(s) reported in paragraph (a)(4) of this section within 30 days from the date of the extended flight duty period.",
+      "(b) For augmented and unaugmented operations, if unforeseen operational circumstances arise after takeoff:",
+      "(1) The pilot in command and the certificate holder may extend maximum flight duty periods specified in Tables B or C of this part to the extent necessary to safely land the aircraft at the next destination airport or alternate airport, as appropriate.",
+      "(2) An extension of the flight duty period under paragraph (b)(1) of this section of more than 30 minutes may occur only once prior to receiving a rest period described in § 117.25(b).",
+      "(3) An extension taken under paragraph (b) of this section may exceed the cumulative flight duty period limits specified in 117.23(c).",
+      "(4) Each certificate holder must report to the Administrator within 10 days any flight duty period that either exceeded the cumulative flight duty periods specified in § 117.23(c), or exceeded the maximum flight duty period limits permitted by Tables B or C of this part by more than 30 minutes. The report must contain a description of the circumstances surrounding the affected flight duty period."
+    ],
+    "tables": []
+  },
+  "target": "117.19",
+  "inlined_cross_references": [
+    {
+      "ref": "§ 117.21",
+      "citation": "117.21",
+      "resolved": {
+        "citation": "117.21",
+        "heading": "§ 117.21 Reserve status.",
+        "paragraphs": [
+          "(a) Unless specifically designated as airport/standby or short-call reserve by the certificate holder, all reserve is considered long-call reserve.",
+          "(b) Any reserve that meets the definition of airport/standby reserve must be designated as airport/standby reserve. For airport/standby reserve, all time spent in a reserve status is part of the flightcrew member's flight duty period.",
+          "(c) For short call reserve,",
+          "(1) The reserve availability period may not exceed 14 hours.",
+          "(2) For a flightcrew member who has completed a reserve availability period, no certificate holder may schedule and no flightcrew member may accept an assignment of a reserve availability period unless the flightcrew member receives the required rest in § 117.25(e).",
+          "(3) For an unaugmented operation, the total number of hours a flightcrew member may spend in a flight duty period and a reserve availability period may not exceed the lesser of the maximum applicable flight duty period in Table B of this part plus 4 hours, or 16 hours, as measured from the beginning of the reserve availability period.",
+          "(4) For an augmented operation, the total number of hours a flightcrew member may spend in a flight duty period and a reserve availability period may not exceed the flight duty period in Table C of this part plus 4 hours, as measured from the beginning of the reserve availability period.",
+          "(d) For long call reserve, if a certificate holder contacts a flightcrew member to assign him or her to a flight duty period that will begin before and operate into the flightcrew member's window of circadian low, the flightcrew member must receive a 12 hour notice of report time from the certificate holder.",
+          "(e) A certificate holder may shift a reserve flightcrew member's reserve status from long-call to short-call only if the flightcrew member receives a rest period as provided in § 117.25(e)."
+        ],
+        "tables": []
+      }
+    },
+    {
+      "ref": "§ 117.23",
+      "citation": "117.23",
+      "resolved": {
+        "citation": "117.23",
+        "heading": "§ 117.23 Cumulative limitations.",
+        "paragraphs": [
+          "(a) The limitations of this section include all flying by flightcrew members on behalf of any certificate holder or 91K Program Manager during the applicable periods.",
+          "(b) No certificate holder may schedule and no flightcrew member may accept an assignment if the flightcrew member's total flight time will exceed the following:",
+          "(1) 100 hours in any 672 consecutive hours or",
+          "(2) 1,000 hours in any 365 consecutive calendar day period.",
+          "(c) No certificate holder may schedule and no flightcrew member may accept an assignment if the flightcrew member's total Flight Duty Period will exceed:",
+          "(1) 60 flight duty period hours in any 168 consecutive hours or",
+          "(2) 190 flight duty period hours in any 672 consecutive hours."
+        ],
+        "tables": []
+      }
+    },
+    {
+      "ref": "§ 117.25",
+      "citation": "117.25",
+      "resolved": {
+        "citation": "117.25",
+        "heading": "§ 117.25 Rest period.",
+        "paragraphs": [
+          "(a) No certificate holder may assign and no flightcrew member may accept assignment to any reserve or duty with the certificate holder during any required rest period.",
+          "(b) Before beginning any reserve or flight duty period a flightcrew member must be given at least 30 consecutive hours free from all duty within the past 168 consecutive hour period.",
+          "(c) If a flightcrew member operating in a new theater has received 36 consecutive hours of rest, that flightcrew member is acclimated and the rest period meets the requirements of paragraph (b) of this section.",
+          "(d) A flightcrew member must be given a minimum of 56 consecutive hours rest upon return to home base if the flightcrew member: (1) Travels more than 60° longitude during a flight duty period or a series of flight duty period, and (2) is away from home base for more than 168 consecutive hours during this travel. The 56 hours of rest specified in this section must encompass three physiological nights' rest based on local time.",
+          "(e) No certificate holder may schedule and no flightcrew member may accept an assignment for any reserve or flight duty period unless the flightcrew member is given a rest period of at least 10 consecutive hours immediately before beginning the reserve or flight duty period measured from the time the flightcrew member is released from duty. The 10 hour rest period must provide the flightcrew member with a minimum of 8 uninterrupted hours of sleep opportunity.",
+          "(f) If a flightcrew member determines that a rest period under paragraph (e) of this section will not provide eight uninterrupted hours of sleep opportunity, the flightcrew member must notify the certificate holder. The flightcrew member cannot report for the assigned flight duty period until he or she receives a rest period specified in paragraph (e) of this section.",
+          "(g) If a flightcrew member engaged in deadhead transportation exceeds the applicable flight duty period in Table B of this part, the flightcrew member must be given a rest period equal to the length of the deadhead transportation but not less than the required rest in paragraph (e) of this section before beginning a flight duty period."
+        ],
+        "tables": []
+      }
+    }
+  ],
+  "inlined_tables": [
+    {
+      "id": "Table C to Part 117",
+      "heading": "Table C to Part 117—Flight Duty Period: Augmented Operations",
+      "tables": [
+        {
+          "headers": [
+            "Scheduled time of start (acclimated time)",
+            "3 pilots",
+            "4 pilots",
+            "3 pilots",
+            "4 pilots",
+            "3 pilots",
+            "4 pilots"
+          ],
+          "rows": [
+            {
+              "key": "0000-0559",
+              "values": {
+                "3 pilots": "13",
+                "4 pilots": "13.5"
+              }
+            },
+            {
+              "key": "0600-0659",
+              "values": {
+                "3 pilots": "14",
+                "4 pilots": "14.5"
+              }
+            },
+            {
+              "key": "0700-1259",
+              "values": {
+                "3 pilots": "15",
+                "4 pilots": "15.5"
+              }
+            },
+            {
+              "key": "1300-1659",
+              "values": {
+                "3 pilots": "14",
+                "4 pilots": "14.5"
+              }
+            },
+            {
+              "key": "1700-2359",
+              "values": {
+                "3 pilots": "13",
+                "4 pilots": "13.5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Table B to Part 117",
+      "heading": "Table B to Part 117—Flight Duty Period: Unaugmented Operations",
+      "tables": [
+        {
+          "headers": [
+            "Scheduled time of start (acclimated time)",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7 +"
+          ],
+          "rows": [
+            {
+              "key": "0000-0359",
+              "values": {
+                "1": "9",
+                "2": "9",
+                "3": "9",
+                "4": "9",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "0400-0459",
+              "values": {
+                "1": "10",
+                "2": "10",
+                "3": "10",
+                "4": "10",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "0500-0559",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "0600-0659",
+              "values": {
+                "1": "13",
+                "2": "13",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "0700-1159",
+              "values": {
+                "1": "14",
+                "2": "14",
+                "3": "13",
+                "4": "13",
+                "5": "12.5",
+                "6": "12",
+                "7 +": "11.5"
+              }
+            },
+            {
+              "key": "1200-1259",
+              "values": {
+                "1": "13",
+                "2": "13",
+                "3": "13",
+                "4": "13",
+                "5": "12.5",
+                "6": "12",
+                "7 +": "11.5"
+              }
+            },
+            {
+              "key": "1300-1659",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "1700-2159",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "11",
+                "4": "11",
+                "5": "10",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "2200-2259",
+              "values": {
+                "1": "11",
+                "2": "11",
+                "3": "10",
+                "4": "10",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "2300-2359",
+              "values": {
+                "1": "10",
+                "2": "10",
+                "3": "10",
+                "4": "9",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_part_tables": [
+    {
+      "id": "Table A to Part 117",
+      "heading": "Table A to Part 117—Maximum Flight Time Limits for Unaugmented Operations Table",
+      "tables": [
+        {
+          "headers": [
+            "Time of report(acclimated)",
+            "Maximumflight time(hours)"
+          ],
+          "rows": [
+            {
+              "key": "0000-0459",
+              "values": {
+                "Maximumflight time(hours)": "8"
+              }
+            },
+            {
+              "key": "0500-1959",
+              "values": {
+                "Maximumflight time(hours)": "9"
+              }
+            },
+            {
+              "key": "2000-2359",
+              "values": {
+                "Maximumflight time(hours)": "8"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Table B to Part 117",
+      "heading": "Table B to Part 117—Flight Duty Period: Unaugmented Operations",
+      "tables": [
+        {
+          "headers": [
+            "Scheduled time of start (acclimated time)",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7 +"
+          ],
+          "rows": [
+            {
+              "key": "0000-0359",
+              "values": {
+                "1": "9",
+                "2": "9",
+                "3": "9",
+                "4": "9",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "0400-0459",
+              "values": {
+                "1": "10",
+                "2": "10",
+                "3": "10",
+                "4": "10",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "0500-0559",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "0600-0659",
+              "values": {
+                "1": "13",
+                "2": "13",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "0700-1159",
+              "values": {
+                "1": "14",
+                "2": "14",
+                "3": "13",
+                "4": "13",
+                "5": "12.5",
+                "6": "12",
+                "7 +": "11.5"
+              }
+            },
+            {
+              "key": "1200-1259",
+              "values": {
+                "1": "13",
+                "2": "13",
+                "3": "13",
+                "4": "13",
+                "5": "12.5",
+                "6": "12",
+                "7 +": "11.5"
+              }
+            },
+            {
+              "key": "1300-1659",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "1700-2159",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "11",
+                "4": "11",
+                "5": "10",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "2200-2259",
+              "values": {
+                "1": "11",
+                "2": "11",
+                "3": "10",
+                "4": "10",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "2300-2359",
+              "values": {
+                "1": "10",
+                "2": "10",
+                "3": "10",
+                "4": "9",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Table C to Part 117",
+      "heading": "Table C to Part 117—Flight Duty Period: Augmented Operations",
+      "tables": [
+        {
+          "headers": [
+            "Scheduled time of start (acclimated time)",
+            "3 pilots",
+            "4 pilots",
+            "3 pilots",
+            "4 pilots",
+            "3 pilots",
+            "4 pilots"
+          ],
+          "rows": [
+            {
+              "key": "0000-0559",
+              "values": {
+                "3 pilots": "13",
+                "4 pilots": "13.5"
+              }
+            },
+            {
+              "key": "0600-0659",
+              "values": {
+                "3 pilots": "14",
+                "4 pilots": "14.5"
+              }
+            },
+            {
+              "key": "0700-1259",
+              "values": {
+                "3 pilots": "15",
+                "4 pilots": "15.5"
+              }
+            },
+            {
+              "key": "1300-1659",
+              "values": {
+                "3 pilots": "14",
+                "4 pilots": "14.5"
+              }
+            },
+            {
+              "key": "1700-2359",
+              "values": {
+                "3 pilots": "13",
+                "4 pilots": "13.5"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fetched": {
+    "title": 14,
+    "part": 117
+  }
+}

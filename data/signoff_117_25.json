@@ -1,0 +1,10 @@
+{
+  "rule_id": "CFR_14_117_25",
+  "citation_root": "14 CFR \u00a7 117.25",
+  "checks": "all passed",
+  "boundary_tests_passed": "0/0",
+  "reverse_translation": "(a) No certificate holder may assign and no flightcrew member may accept assignment to any reserve or duty with the certificate holder during any required rest period.",
+  "source_citations": [
+    "14 CFR \u00a7 117.25"
+  ]
+}

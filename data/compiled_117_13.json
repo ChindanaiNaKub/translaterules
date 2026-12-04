@@ -1,0 +1,259 @@
+{
+  "rule_id": "CFR_14_117_13",
+  "citation": "14 CFR \u00a7 117.13",
+  "title": "Flight duty period: Unaugmented operations",
+  "source": "eCFR title 14 part 117",
+  "fetched_date": "2026-12-02",
+  "units": {
+    "time": "minutes",
+    "clock": "local_acclimated_HHMM",
+    "distance": "nautical_miles"
+  },
+  "inputs": [
+    {
+      "name": "report_time",
+      "type": "string",
+      "unit": "local_acclimated_HHMM",
+      "required": true,
+      "description": "Scheduled time of start in acclimated local time, HHMM"
+    },
+    {
+      "name": "segments",
+      "type": "integer",
+      "unit": "count",
+      "required": true,
+      "description": "Number of flight segments"
+    },
+    {
+      "name": "acclimated",
+      "type": "boolean",
+      "unit": "flag",
+      "required": true,
+      "description": "Whether flightcrew member is acclimated"
+    },
+    {
+      "name": "last_acclimated_theater_time",
+      "type": "string",
+      "unit": "local_acclimated_HHMM",
+      "required": false,
+      "description": "Local time at theater last acclimated (used if not acclimated)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "max_fdp_minutes",
+      "type": "integer",
+      "unit": "minutes",
+      "description": "Maximum flight duty period in minutes"
+    },
+    {
+      "name": "allowed",
+      "type": "boolean",
+      "unit": "flag",
+      "description": "Whether assignment is allowed"
+    },
+    {
+      "name": "citation",
+      "type": "string",
+      "unit": "text",
+      "description": "Citation for applied rule"
+    },
+    {
+      "name": "verbatim_quote",
+      "type": "string",
+      "unit": "text",
+      "description": "Verbatim regulation quote"
+    }
+  ],
+  "tables": [
+    {
+      "id": "TableB",
+      "citation": "Table B to Part 117",
+      "verbatim_quote": "Table B to Part 117\u2014Flight Duty Period: Unaugmented Operations",
+      "name": "Flight Duty Period: Unaugmented Operations",
+      "axes": [
+        {
+          "name": "report_time",
+          "unit": "local_acclimated_HHMM"
+        },
+        {
+          "name": "segments",
+          "unit": "count"
+        }
+      ],
+      "rows": [
+        {
+          "key": "0000-0359",
+          "values": {
+            "1": 540,
+            "2": 540,
+            "3": 540,
+            "4": 540,
+            "5": 540,
+            "6": 540,
+            "7 +": 540
+          }
+        },
+        {
+          "key": "0400-0459",
+          "values": {
+            "1": 600,
+            "2": 600,
+            "3": 600,
+            "4": 600,
+            "5": 540,
+            "6": 540,
+            "7 +": 540
+          }
+        },
+        {
+          "key": "0500-0559",
+          "values": {
+            "1": 720,
+            "2": 720,
+            "3": 720,
+            "4": 720,
+            "5": 690,
+            "6": 660,
+            "7 +": 630
+          }
+        },
+        {
+          "key": "0600-0659",
+          "values": {
+            "1": 780,
+            "2": 780,
+            "3": 720,
+            "4": 720,
+            "5": 690,
+            "6": 660,
+            "7 +": 630
+          }
+        },
+        {
+          "key": "0700-1159",
+          "values": {
+            "1": 840,
+            "2": 840,
+            "3": 780,
+            "4": 780,
+            "5": 750,
+            "6": 720,
+            "7 +": 690
+          }
+        },
+        {
+          "key": "1200-1259",
+          "values": {
+            "1": 780,
+            "2": 780,
+            "3": 780,
+            "4": 780,
+            "5": 750,
+            "6": 720,
+            "7 +": 690
+          }
+        },
+        {
+          "key": "1300-1659",
+          "values": {
+            "1": 720,
+            "2": 720,
+            "3": 720,
+            "4": 720,
+            "5": 690,
+            "6": 660,
+            "7 +": 630
+          }
+        },
+        {
+          "key": "1700-2159",
+          "values": {
+            "1": 720,
+            "2": 720,
+            "3": 660,
+            "4": 660,
+            "5": 600,
+            "6": 540,
+            "7 +": 540
+          }
+        },
+        {
+          "key": "2200-2259",
+          "values": {
+            "1": 660,
+            "2": 660,
+            "3": 600,
+            "4": 600,
+            "5": 540,
+            "6": 540,
+            "7 +": 540
+          }
+        },
+        {
+          "key": "2300-2359",
+          "values": {
+            "1": 600,
+            "2": 600,
+            "3": 600,
+            "4": 540,
+            "5": 540,
+            "6": 540,
+            "7 +": 540
+          }
+        }
+      ]
+    }
+  ],
+  "clauses": [
+    {
+      "id": "117.13.a",
+      "citation": "14 CFR \u00a7 117.13(a)",
+      "verbatim_quote": "(a) Except as provided for in \u00a7 117.15, no certificate holder may assign and no flightcrew member may accept an assignment for an unaugmented flight operation if the scheduled flight duty period will exceed the limits in Table B of this part.",
+      "when": {
+        "op": "exceeds_table_b",
+        "inputs": [
+          "report_time",
+          "segments",
+          "scheduled_fdp_minutes"
+        ]
+      },
+      "then": {
+        "allowed": false,
+        "citation": "14 CFR \u00a7 117.13(a)"
+      },
+      "effect": "deny if scheduled FDP exceeds Table B limit"
+    },
+    {
+      "id": "117.13.b.1",
+      "citation": "14 CFR \u00a7 117.13(b)(1)",
+      "verbatim_quote": "(1) The maximum flight duty period in Table B of this part is reduced by 30 minutes.",
+      "when": {
+        "acclimated": false
+      },
+      "then": {
+        "delta_minutes": -30
+      },
+      "effect": "reduce max FDP by 30 minutes if not acclimated"
+    },
+    {
+      "id": "117.13.b.2",
+      "citation": "14 CFR \u00a7 117.13(b)(2)",
+      "verbatim_quote": "(2) The applicable flight duty period is based on the local time at the theater in which the flightcrew member was last acclimated.",
+      "when": {
+        "acclimated": false
+      },
+      "then": {
+        "clock_basis": "last_acclimated_theater"
+      },
+      "effect": "use last acclimated theater local time for Table B lookup"
+    }
+  ],
+  "cross_references": [
+    {
+      "ref": "\u00a7 117.15",
+      "citation": "14 CFR \u00a7 117.15",
+      "resolved_text": "Split duty rest opportunity conditions; combined FDP + rest <= 14 hours."
+    }
+  ]
+}

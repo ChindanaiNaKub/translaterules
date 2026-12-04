@@ -1,0 +1,251 @@
+{
+  "section": {
+    "citation": "117.23",
+    "heading": "§ 117.23 Cumulative limitations.",
+    "paragraphs": [
+      "(a) The limitations of this section include all flying by flightcrew members on behalf of any certificate holder or 91K Program Manager during the applicable periods.",
+      "(b) No certificate holder may schedule and no flightcrew member may accept an assignment if the flightcrew member's total flight time will exceed the following:",
+      "(1) 100 hours in any 672 consecutive hours or",
+      "(2) 1,000 hours in any 365 consecutive calendar day period.",
+      "(c) No certificate holder may schedule and no flightcrew member may accept an assignment if the flightcrew member's total Flight Duty Period will exceed:",
+      "(1) 60 flight duty period hours in any 168 consecutive hours or",
+      "(2) 190 flight duty period hours in any 672 consecutive hours."
+    ],
+    "tables": []
+  },
+  "target": "117.23",
+  "inlined_cross_references": [],
+  "inlined_tables": [],
+  "all_part_tables": [
+    {
+      "id": "Table A to Part 117",
+      "heading": "Table A to Part 117—Maximum Flight Time Limits for Unaugmented Operations Table",
+      "tables": [
+        {
+          "headers": [
+            "Time of report(acclimated)",
+            "Maximumflight time(hours)"
+          ],
+          "rows": [
+            {
+              "key": "0000-0459",
+              "values": {
+                "Maximumflight time(hours)": "8"
+              }
+            },
+            {
+              "key": "0500-1959",
+              "values": {
+                "Maximumflight time(hours)": "9"
+              }
+            },
+            {
+              "key": "2000-2359",
+              "values": {
+                "Maximumflight time(hours)": "8"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Table B to Part 117",
+      "heading": "Table B to Part 117—Flight Duty Period: Unaugmented Operations",
+      "tables": [
+        {
+          "headers": [
+            "Scheduled time of start (acclimated time)",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7 +"
+          ],
+          "rows": [
+            {
+              "key": "0000-0359",
+              "values": {
+                "1": "9",
+                "2": "9",
+                "3": "9",
+                "4": "9",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "0400-0459",
+              "values": {
+                "1": "10",
+                "2": "10",
+                "3": "10",
+                "4": "10",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "0500-0559",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "0600-0659",
+              "values": {
+                "1": "13",
+                "2": "13",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "0700-1159",
+              "values": {
+                "1": "14",
+                "2": "14",
+                "3": "13",
+                "4": "13",
+                "5": "12.5",
+                "6": "12",
+                "7 +": "11.5"
+              }
+            },
+            {
+              "key": "1200-1259",
+              "values": {
+                "1": "13",
+                "2": "13",
+                "3": "13",
+                "4": "13",
+                "5": "12.5",
+                "6": "12",
+                "7 +": "11.5"
+              }
+            },
+            {
+              "key": "1300-1659",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "12",
+                "4": "12",
+                "5": "11.5",
+                "6": "11",
+                "7 +": "10.5"
+              }
+            },
+            {
+              "key": "1700-2159",
+              "values": {
+                "1": "12",
+                "2": "12",
+                "3": "11",
+                "4": "11",
+                "5": "10",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "2200-2259",
+              "values": {
+                "1": "11",
+                "2": "11",
+                "3": "10",
+                "4": "10",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            },
+            {
+              "key": "2300-2359",
+              "values": {
+                "1": "10",
+                "2": "10",
+                "3": "10",
+                "4": "9",
+                "5": "9",
+                "6": "9",
+                "7 +": "9"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Table C to Part 117",
+      "heading": "Table C to Part 117—Flight Duty Period: Augmented Operations",
+      "tables": [
+        {
+          "headers": [
+            "Scheduled time of start (acclimated time)",
+            "3 pilots",
+            "4 pilots",
+            "3 pilots",
+            "4 pilots",
+            "3 pilots",
+            "4 pilots"
+          ],
+          "rows": [
+            {
+              "key": "0000-0559",
+              "values": {
+                "3 pilots": "13",
+                "4 pilots": "13.5"
+              }
+            },
+            {
+              "key": "0600-0659",
+              "values": {
+                "3 pilots": "14",
+                "4 pilots": "14.5"
+              }
+            },
+            {
+              "key": "0700-1259",
+              "values": {
+                "3 pilots": "15",
+                "4 pilots": "15.5"
+              }
+            },
+            {
+              "key": "1300-1659",
+              "values": {
+                "3 pilots": "14",
+                "4 pilots": "14.5"
+              }
+            },
+            {
+              "key": "1700-2359",
+              "values": {
+                "3 pilots": "13",
+                "4 pilots": "13.5"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fetched": {
+    "title": 14,
+    "part": 117
+  }
+}

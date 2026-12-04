@@ -1,0 +1,187 @@
+[
+  {
+    "id": "P1",
+    "duty_periods": [
+      {
+        "report_time": "0700",
+        "segments": 2,
+        "acclimated": true,
+        "scheduled_fdp_minutes": 780
+      }
+    ],
+    "events": [
+      {
+        "start": "2026-01-01T07:00",
+        "end": "2026-01-01T19:00",
+        "flight_time_hours": 5,
+        "fdp_hours": 12
+      }
+    ],
+    "rest_blocks": [
+      {
+        "start": "2026-01-01T19:00",
+        "end": "2026-01-02T05:00"
+      }
+    ]
+  },
+  {
+    "id": "P2",
+    "duty_periods": [
+      {
+        "report_time": "0700",
+        "segments": 1,
+        "acclimated": true,
+        "scheduled_fdp_minutes": 900
+      }
+    ],
+    "events": [
+      {
+        "start": "2026-01-01T07:00",
+        "end": "2026-01-01T21:00",
+        "flight_time_hours": 5,
+        "fdp_hours": 14
+      }
+    ],
+    "rest_blocks": [
+      {
+        "start": "2026-01-01T21:00",
+        "end": "2026-01-02T05:00"
+      }
+    ]
+  },
+  {
+    "id": "P3",
+    "duty_periods": [
+      {
+        "report_time": "0800",
+        "segments": 2,
+        "acclimated": false,
+        "scheduled_fdp_minutes": 720,
+        "last_acclimated_time": "2300"
+      }
+    ],
+    "events": [
+      {
+        "start": "2026-01-01T08:00",
+        "end": "2026-01-01T20:00",
+        "flight_time_hours": 6,
+        "fdp_hours": 12,
+        "origin_lon": -118,
+        "dest_lon": 10,
+        "segments": 2
+      }
+    ],
+    "rest_blocks": [
+      {
+        "start": "2026-01-01T20:00",
+        "end": "2026-01-02T06:00"
+      }
+    ]
+  },
+  {
+    "id": "P4",
+    "duty_periods": [
+      {
+        "report_time": "0700",
+        "segments": 1,
+        "acclimated": true,
+        "scheduled_fdp_minutes": 600
+      }
+    ],
+    "events": [
+      {
+        "start": "2026-01-01T07:00",
+        "end": "2026-01-01T09:00",
+        "flight_time_hours": 2,
+        "fdp_hours": 2,
+        "segments": 1
+      },
+      {
+        "start": "2026-01-01T09:00",
+        "end": "2026-01-01T12:00",
+        "deadhead": true,
+        "flight_time_hours": 0,
+        "fdp_hours": 3
+      }
+    ],
+    "rest_blocks": [
+      {
+        "start": "2026-01-01T12:00",
+        "end": "2026-01-01T22:00"
+      }
+    ]
+  },
+  {
+    "id": "P5",
+    "duty_periods": [
+      {
+        "report_time": "0700",
+        "segments": 1,
+        "acclimated": true,
+        "scheduled_fdp_minutes": 480
+      }
+    ],
+    "events": [
+      {
+        "start": "2026-01-01T07:00",
+        "end": "2026-01-01T15:00",
+        "flight_time_hours": 4,
+        "fdp_hours": 8
+      }
+    ],
+    "rest_blocks": [
+      {
+        "start": "2026-01-01T15:00",
+        "end": "2026-01-01T20:00"
+      },
+      {
+        "start": "2026-01-01T20:30",
+        "end": "2026-01-02T06:00"
+      }
+    ]
+  },
+  {
+    "id": "P6",
+    "duty_periods": [
+      {
+        "report_time": "0600",
+        "segments": 3,
+        "acclimated": true,
+        "scheduled_fdp_minutes": 720
+      }
+    ],
+    "events": [
+      {
+        "start": "2026-01-01T06:00",
+        "end": "2026-01-01T18:00",
+        "flight_time_hours": 4,
+        "fdp_hours": 12,
+        "segments": 2
+      },
+      {
+        "start": "2026-01-02T08:00",
+        "end": "2026-01-02T16:00",
+        "flight_time_hours": 3,
+        "fdp_hours": 8,
+        "segments": 1
+      },
+      {
+        "start": "2026-01-03T09:00",
+        "end": "2026-01-03T17:00",
+        "flight_time_hours": 3,
+        "fdp_hours": 8,
+        "segments": 1
+      }
+    ],
+    "rest_blocks": [
+      {
+        "start": "2026-01-01T18:00",
+        "end": "2026-01-02T07:00"
+      },
+      {
+        "start": "2026-01-02T16:00",
+        "end": "2026-01-03T08:00"
+      }
+    ]
+  }
+]
