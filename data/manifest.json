@@ -1,8 +1,10 @@
 {
   "sections": {
     "117.3": {
-      "approved": false,
-      "source_xml_hash": "d89a1f1dbd43846294c32b904badddba4913b02f12e1324d09806a44ce06fbbf"
+      "approved": true,
+      "source_xml_hash": "d89a1f1dbd43846294c32b904badddba4913b02f12e1324d09806a44ce06fbbf",
+      "compiled_hash": "ce0e2d530641508ebf7c44039aa0bd8b2ef41610ea541316c2e11d8e5d920036",
+      "signoff_hash": "2d859af1531d72e385af209d144c765a49574ba5964875a24a21f8ac7fee0c8d"
     },
     "117.13": {
       "approved": true,
@@ -11,8 +13,10 @@
       "signoff_hash": "c49570cec5d9807a91351fa3ae37b719e0ee922489097a2c7e44bdacbf1092be"
     },
     "117.19": {
-      "approved": false,
-      "source_xml_hash": "af7448a4ca0d011e0aad2d2e91b3f99e9099d6c33e74b477a501929c2f54b163"
+      "approved": true,
+      "source_xml_hash": "af7448a4ca0d011e0aad2d2e91b3f99e9099d6c33e74b477a501929c2f54b163",
+      "compiled_hash": "2f982ba766f5c8a2081d1243bd2cc10f1f31c7afc07e54a85430e31486e41c0e",
+      "signoff_hash": "8bdf25f1a47523594ea0d52dd79d85d14d64dab0245917b5a9413d5a13b05e97"
     },
     "117.23": {
       "approved": true,

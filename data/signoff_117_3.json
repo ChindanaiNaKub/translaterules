@@ -1,0 +1,10 @@
+{
+  "rule_id": "CFR_14_117_3",
+  "citation_root": "14 CFR \u00a7 117.3",
+  "checks": "all passed",
+  "boundary_tests_passed": "2/2",
+  "reverse_translation": "Acclimated means 72 hours in theater or 36 consecutive hours free from duty; theater, FDP and rest definitions control acclimation and Table B lookup (14 CFR 117.3).",
+  "source_citations": [
+    "14 CFR \u00a7 117.3"
+  ]
+}

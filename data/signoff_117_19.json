@@ -1,0 +1,18 @@
+{
+  "rule_id": "CFR_14_117_19",
+  "citation_root": "14 CFR \u00a7 117.19",
+  "checks": "all passed",
+  "boundary_tests_passed": "5/5",
+  "reverse_translation": "Pre-takeoff unforeseen extensions up to 2 hours within cumulative limits, post-takeoff extensions to land may exceed 117.23(c); over-30-minute extensions only once before 117.25(b) rest with reporting (14 CFR 117.19(a)-(b)).",
+  "source_citations": [
+    "14 CFR \u00a7 117.19(a)",
+    "14 CFR \u00a7 117.19(a)(1)",
+    "14 CFR \u00a7 117.19(a)(2)",
+    "14 CFR \u00a7 117.19(a)(3)",
+    "14 CFR \u00a7 117.19(a)(4)",
+    "14 CFR \u00a7 117.19(b)(1)",
+    "14 CFR \u00a7 117.19(b)(2)",
+    "14 CFR \u00a7 117.19(b)(3)",
+    "14 CFR \u00a7 117.19(b)(4)"
+  ]
+}
