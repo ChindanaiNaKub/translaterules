@@ -1,8 +1,10 @@
-import json, sys
+import json, sys, shutil, os
 sys.path.insert(0, "src")
 import importlib.util
 spec = importlib.util.spec_from_file_location("solver", "src/solver/irops_solver.py")
 solver = importlib.util.module_from_spec(spec); spec.loader.exec_module(solver)
+
+BACKUP_DIR = "/tmp/opencode/tamper_backup"
 
 def test_manifest_lock():
     assert solver.verify_manifest() is True
@@ -35,3 +37,50 @@ def test_interrupted_rest_fails():
     p5 = next(p for p in pairing if p["id"] == "P5")
     res = solver.evaluate_pairing(p5, packs)
     assert res["legal"] is False
+
+def _backup(path):
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    dst = os.path.join(BACKUP_DIR, os.path.basename(path))
+    shutil.copy2(path, dst)
+    return dst
+
+def _restore(path):
+    src = os.path.join(BACKUP_DIR, os.path.basename(path))
+    shutil.copy2(src, path)
+
+def test_tampered_bundle_blocks_solver():
+    target = "data/bundle_117_23.json"
+    _backup(target)
+    try:
+        data = json.load(open(target))
+        data["_tampered"] = True
+        json.dump(data, open(target, "w"))
+        try:
+            solver.verify_manifest()
+        except solver.ManifestLockError:
+            pass
+        else:
+            raise AssertionError("tampered bundle did not raise ManifestLockError")
+        try:
+            solver.load_verified_packs()
+            raise AssertionError("load_verified_packs did not raise on tampered bundle")
+        except solver.ManifestLockError:
+            pass
+    finally:
+        _restore(target)
+
+def test_tampered_signoff_blocks_solver():
+    target = "data/signoff_117_23.json"
+    _backup(target)
+    try:
+        data = json.load(open(target))
+        data["_tampered"] = True
+        json.dump(data, open(target, "w"))
+        try:
+            solver.verify_manifest()
+        except solver.ManifestLockError:
+            pass
+        else:
+            raise AssertionError("tampered signoff did not raise ManifestLockError")
+    finally:
+        _restore(target)
