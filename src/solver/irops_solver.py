@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
 """IROPS recovery solver: evaluate legality of a crew pairing against engine packs."""
 import json, sys, hashlib, os, datetime
-sys.path.insert(0, "src")
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "src"))
 import importlib.util
 def load(p,n):
     spec=importlib.util.spec_from_file_location(n,p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-ev=load("src/engine/evaluator.py","ev")
-temp=load("src/engine/temporal.py","temp")
+ev=load(str(REPO_ROOT / "src/engine/evaluator.py"),"ev")
+temp=load(str(REPO_ROOT / "src/engine/temporal.py"),"temp")
 
-MANIFEST_PATH = "data/manifest.json"
-BUNDLE_HASH_FILE = "data/bundle_hashes.json"
+MANIFEST_PATH = str(REPO_ROOT / "data/manifest.json")
+BUNDLE_HASH_FILE = str(REPO_ROOT / "data/bundle_hashes.json")
+
+def _repo_path(rel):
+    return str(REPO_ROOT / rel)
 
 LOADED_FILES = {
-    "117.13": ("data/engine_117_13.json", "data/bundle_117_13.json", "data/signoff_117_13.json"),
-    "117.19": ("data/compiled_117_19.json", "data/bundle_117.19.json", "data/signoff_117_19.json"),
-    "117.23": ("data/compiled_117_23.json", "data/bundle_117_23.json", "data/signoff_117_23.json"),
-    "117.25": ("data/compiled_117_25.json", "data/bundle_117_25.json", "data/signoff_117_25.json"),
-    "117.3": ("data/compiled_117_3.json", "data/bundle_117.3.json", "data/signoff_117_3.json"),
+    "117.13": (_repo_path("data/engine_117_13.json"), _repo_path("data/bundle_117_13.json"), _repo_path("data/signoff_117_13.json")),
+    "117.19": (_repo_path("data/compiled_117_19.json"), _repo_path("data/bundle_117.19.json"), _repo_path("data/signoff_117_19.json")),
+    "117.23": (_repo_path("data/compiled_117_23.json"), _repo_path("data/bundle_117_23.json"), _repo_path("data/signoff_117_23.json")),
+    "117.25": (_repo_path("data/compiled_117_25.json"), _repo_path("data/bundle_117_25.json"), _repo_path("data/signoff_117_25.json")),
+    "117.3": (_repo_path("data/compiled_117_3.json"), _repo_path("data/bundle_117.3.json"), _repo_path("data/signoff_117_3.json")),
 }
 
 class ManifestLockError(Exception):
@@ -221,11 +227,11 @@ def check_manifest():
 def load_verified_packs():
     verify_manifest()
     packs = {
-        "117.13": json.load(open("data/engine_117_13.json")),
-        "117.19": json.load(open("data/compiled_117_19.json")),
-        "117.23": json.load(open("data/compiled_117_23.json")),
-        "117.25": json.load(open("data/compiled_117_25.json")),
-        "117.3": json.load(open("data/compiled_117_3.json")),
+        "117.13": json.load(open(_repo_path("data/engine_117_13.json"))),
+        "117.19": json.load(open(_repo_path("data/compiled_117_19.json"))),
+        "117.23": json.load(open(_repo_path("data/compiled_117_23.json"))),
+        "117.25": json.load(open(_repo_path("data/compiled_117_25.json"))),
+        "117.3": json.load(open(_repo_path("data/compiled_117_3.json"))),
     }
     return packs
 
@@ -324,7 +330,7 @@ def evaluate_pairing(pairing, packs=None):
         r = ev.evaluate(pack, d["report_time"], d["segments"], bool(d["acclimated"]),
                         d.get("scheduled_fdp_minutes"), d.get("last_acclimated_time"))
         trace.append({"rule_id": pack["rule_id"], "citation": r["citation"],
-                      "source_xml_hash": source_hash("data/bundle_117_13.json"),
+                      "source_xml_hash": source_hash(_repo_path("data/bundle_117_13.json")),
                       "derived": {"acclimated": d["acclimated"], "report_time": d["report_time"],
                                   "segments": d["segments"], "scheduled_fdp_minutes": d.get("scheduled_fdp_minutes"),
                                   "last_acclimated_time": d.get("last_acclimated_time"),
@@ -333,24 +339,24 @@ def evaluate_pairing(pairing, packs=None):
                                  "acclimated": d["acclimated"], "scheduled_fdp_minutes": d.get("scheduled_fdp_minutes")},
                       "result": r})
         trace.append({"rule_id": "CFR_14_117_3", "citation": "14 CFR § 117.3",
-                      "source_xml_hash": source_hash("data/bundle_117.3.json") if os.path.exists("data/bundle_117.3.json") else None,
+                      "source_xml_hash": source_hash(_repo_path("data/bundle_117.3.json")) if os.path.exists(_repo_path("data/bundle_117.3.json")) else None,
                       "derived": {"acclimated": d["acclimated"], "theater_transition": crew.get("theater_transition")},
                       "result": {"ok": True, "acclimated": d["acclimated"]}})
         if crew.get("deadhead_minutes", 0) > 0:
             trace.append({"rule_id": "CFR_14_117_25", "citation": "14 CFR § 117.25(g)",
-                          "source_xml_hash": source_hash("data/bundle_117_25.json"),
+                          "source_xml_hash": source_hash(_repo_path("data/bundle_117_25.json")),
                           "inputs": {"deadhead_minutes": crew.get("deadhead_minutes")},
                           "result": {"ok": True, "note": "rest equal to deadhead length required"}})
     pack23 = packs["117.23"]
     t23 = temp.evaluate_temporal(pack23, {"events": pairing.get("events", []), "rest_blocks": pairing.get("rest_blocks", [])})
     trace.append({"rule_id": pack23["rule_id"], "citation": "14 CFR § 117.23",
-                  "source_xml_hash": source_hash("data/bundle_117_23.json"),
+                  "source_xml_hash": source_hash(_repo_path("data/bundle_117_23.json")),
                   "inputs": {"events": pairing.get("events", [])},
                   "result": t23})
     pack25 = packs["117.25"]
     t25 = temp.evaluate_temporal(pack25, {"events": pairing.get("events", []), "rest_blocks": pairing.get("rest_blocks", [])})
     trace.append({"rule_id": pack25["rule_id"], "citation": "14 CFR § 117.25",
-                  "source_xml_hash": source_hash("data/bundle_117_25.json"),
+                  "source_xml_hash": source_hash(_repo_path("data/bundle_117_25.json")),
                   "inputs": {"rest_blocks": pairing.get("rest_blocks", [])},
                   "result": t25})
     # 14 CFR 117.19 extension evaluation with 117.23(c) cross-section.
@@ -374,8 +380,8 @@ def evaluate_pairing(pairing, packs=None):
         table_max_minutes, scheduled_minutes or 0, ext_spec, cumulative_fdp_exceeded)
     trace.append({"rule_id": pack19.get("rule_id", "CFR_14_117_19"),
                   "citation": ext_result["citation"],
-                  "source_xml_hash": source_hash("data/bundle_117.19.json")
-                  if os.path.exists("data/bundle_117.19.json") else None,
+                  "source_xml_hash": source_hash(_repo_path("data/bundle_117.19.json"))
+                  if os.path.exists(_repo_path("data/bundle_117.19.json")) else None,
                   "inputs": {"table_max_minutes": table_max_minutes,
                              "scheduled_fdp_minutes": scheduled_minutes,
                              "extension": ext_spec,
@@ -407,7 +413,7 @@ def evaluate_pairing(pairing, packs=None):
     if crew.get("theater_transition"):
         ok56, _ = has_rest_ge(pairing.get("rest_blocks", []), 56)
         trace.append({"rule_id": "CFR_14_117_25", "citation": "14 CFR § 117.25(d)",
-                      "source_xml_hash": source_hash("data/bundle_117_25.json"),
+                      "source_xml_hash": source_hash(_repo_path("data/bundle_117_25.json")),
                       "inputs": {"theater_transition": True},
                       "result": {"ok": ok56}})
         if not ok56:
@@ -421,11 +427,11 @@ def main():
         print("BLOCKED:", e)
         raise SystemExit(2)
     packs = load_verified_packs()
-    replay = json.load(open("data/replay_pairings.json"))
+    replay = json.load(open(_repo_path("data/replay_pairings.json")))
     out = []
     for p in replay:
         out.append(evaluate_pairing(p, packs))
-    json.dump(out, open("data/irops_results.json","w"), indent=2)
+    json.dump(out, open(_repo_path("data/irops_results.json"),"w"), indent=2)
     print(json.dumps({"pairings": len(out), "legal": sum(1 for r in out if r["legal"])}, indent=2))
 
 if __name__ == "__main__":
