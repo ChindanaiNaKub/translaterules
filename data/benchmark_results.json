@@ -3,30 +3,71 @@
     "hardware_tier": "Qwen2.5-3B-Instruct Q4_K_M (local llama-server)",
     "first_pass_ok": false,
     "first_pass_errors": [
-      "tables[0].id is a required property"
+      "outputs[0].unit is a required property"
     ],
-    "post_repair_ok": false,
-    "post_repair_errors": [
-      "Expecting value: line 1 column 1 (char 0)"
+    "post_repair_ok": true,
+    "post_repair_errors": [],
+    "errors": [],
+    "boundary": {
+      "passed": 6,
+      "total": 6,
+      "failures": []
+    },
+    "attempts": 2,
+    "attempt_log": [
+      {
+        "attempt": 1,
+        "mode": "fragment",
+        "reply": "{\"outputs[0].unit\": \"flag\"}",
+        "cand_errors": [
+          "coverage: [{'type': 'uncovered_paragraph', 'paragraph': '(b) No certificate holder may schedule and no flightcrew member may accept an as'}, {'type': 'uncovered_paragraph', 'paragraph': '(c) No certificate holder may schedule and no flightcrew member may accept an as'}]",
+          "missing temporal rolling_sum {'type': 'rolling_sum', 'threshold': 100, 'window_hours': 672}",
+          "missing temporal rolling_sum {'type': 'rolling_sum', 'threshold': 1000, 'window_hours': 8760}",
+          "missing temporal rolling_sum {'type': 'rolling_sum', 'threshold': 60, 'window_hours': 168}",
+          "missing temporal rolling_sum {'type': 'rolling_sum', 'threshold': 190, 'window_hours': 672}"
+        ]
+      },
+      {
+        "attempt": 2,
+        "mode": "full",
+        "reply": "{\n  \"rule_id\": \"CFR_14_117_23\",\n  \"citation\": \"14 CFR \u00a7 117.23\",\n  \"title\": \"Cumulative limitations\",\n  \"source\": \"eCFR title 14 part 117\",\n  \"fetched_date\": \"2026-12-02\",\n  \"inputs\": [\n    {\n      \"name\": \"events\",\n      \"type\": \"string\",\n      \"unit\": \"nautical_miles\"\n    }\n  ],\n  \"outputs\": [\n   ",
+        "cand_errors": []
+      }
     ],
-    "errors": [
-      "Expecting value: line 1 column 1 (char 0)"
-    ],
-    "elapsed": 73.48
+    "elapsed": 78.9
   },
   "117.25": {
     "hardware_tier": "Qwen2.5-3B-Instruct Q4_K_M (local llama-server)",
     "first_pass_ok": false,
     "first_pass_errors": [
-      "tables[0].id is a required property"
+      "outputs[0].unit is a required property"
     ],
-    "post_repair_ok": false,
-    "post_repair_errors": [
-      "tables[0].id is a required property"
+    "post_repair_ok": true,
+    "post_repair_errors": [],
+    "errors": [],
+    "boundary": {
+      "passed": 3,
+      "total": 3,
+      "failures": []
+    },
+    "attempts": 2,
+    "attempt_log": [
+      {
+        "attempt": 1,
+        "mode": "fragment",
+        "reply": "{\"outputs[0].unit\": \"flag\"}",
+        "cand_errors": [
+          "missing temporal min_rest_gap {'type': 'min_rest_gap', 'min_gap_hours': 30, 'within_hours': 168}",
+          "missing temporal min_rest_gap {'type': 'min_rest_gap', 'min_gap_hours': 10, 'within_hours': 0}"
+        ]
+      },
+      {
+        "attempt": 2,
+        "mode": "full",
+        "reply": "{\n  \"rule_id\": \"CFR_14_117_25\",\n  \"citation\": \"14 CFR \u00a7 117.25\",\n  \"title\": \"Rest period\",\n  \"source\": \"eCFR title 14 part 117\",\n  \"fetched_date\": \"2026-12-02\",\n  \"inputs\": [\n    {\n      \"name\": \"rest_blocks\",\n      \"type\": \"integer\",\n      \"unit\": \"hours\"\n    }\n  ],\n  \"outputs\": [\n    {\n      \"name",
+        "cand_errors": []
+      }
     ],
-    "errors": [
-      "tables[0].id is a required property"
-    ],
-    "elapsed": 187.35
+    "elapsed": 149.2
   }
 }
