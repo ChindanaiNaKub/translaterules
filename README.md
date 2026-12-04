@@ -39,9 +39,17 @@ local-model benchmark stays opt-in (see below).
 
 ## Benchmark
 
-Local model (TinyLlama 1.1B Q4) cold-start compilation of § 117.23 and § 117.25
-failed at the grammar-decoding boundary (HTTP 400), exposing that strict JSON
-grammars stall on these sections. See `data/benchmark_results.json`.
+Local Qwen2.5-3B-Instruct (Q4_K_M, `scripts/run_local_model.sh`) passes the
+section blind loop for § 117.23 and § 117.25: compile on real model output,
+schema plus verbatim/crossref/coverage/precedence gates, bounded repair
+(max 3, fragment patch for mechanical keys then full-object repair),
+then deterministic temporal boundary oracles (exact-limit pass, over-limit
+fail). Grammar-constrained decoding is used for the first compile only:
+it suppresses the optional `temporal_checks` key, so repair runs in plain
+JSON mode with harness-side validation. See `data/benchmark_results.json`
+for the recorded rerun (first-pass, post-repair, boundary, attempts) and
+`tests/test_llm_validation.py` for the mock replay of the captured packs
+in `data/fixtures/llm_outputs_117_2{3,5}.json`.
 
 ## Local model
 

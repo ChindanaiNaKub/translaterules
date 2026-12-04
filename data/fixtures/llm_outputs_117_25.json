@@ -1,0 +1,87 @@
+{
+  "compile": {
+    "rule_id": "CFR_14_117_25",
+    "citation": "14 CFR \u00a7 117.25",
+    "title": "Rest period",
+    "source": "eCFR title 14 part 117",
+    "fetched_date": "2026-12-02",
+    "inputs": [
+      {
+        "name": "rest_blocks",
+        "type": "integer",
+        "unit": "hours"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "legal",
+        "type": "boolean",
+        "unit": "flag"
+      }
+    ],
+    "tables": [],
+    "clauses": [
+      {
+        "id": "000.00.a",
+        "citation": "14 CFR \u00a7 117.25(a)",
+        "verbatim_quote": "(a) No certificate holder may assign and no flightcrew member may accept assignment to any reserve or duty with the certificate holder during any required rest period."
+      },
+      {
+        "id": "000.00.b",
+        "citation": "14 CFR \u00a7 117.25(b)",
+        "verbatim_quote": "(b) Before beginning any reserve or flight duty period a flightcrew member must be given at least 30 consecutive hours free from all duty within the past 168 consecutive hour period."
+      },
+      {
+        "id": "000.00.c",
+        "citation": "14 CFR \u00a7 117.25(c)",
+        "verbatim_quote": "(c) If a flightcrew member operating in a new theater has received 36 consecutive hours of rest, that flightcrew member is acclimated and the rest period meets the requirements of paragraph (b) of this section."
+      },
+      {
+        "id": "000.00.d",
+        "citation": "14 CFR \u00a7 117.25(d)",
+        "verbatim_quote": "(d) A flightcrew member must be given a minimum of 56 consecutive hours rest upon return to home base if the flightcrew member: (1) Travels more than 60\u00b0 longitude during a flight duty period or a series of flight duty period, and (2) is away from home base for more than 168 consecutive hours during this travel. The 56 hours of rest specified in this section must encompass three physiological nights' rest based on local time."
+      },
+      {
+        "id": "000.00.e",
+        "citation": "14 CFR \u00a7 117.25(e)",
+        "verbatim_quote": "(e) No certificate holder may schedule and no flightcrew member may accept an assignment for any reserve or flight duty period unless the flightcrew member is given a rest period of at least 10 consecutive hours immediately before beginning the reserve or flight duty period measured from the time the flightcrew member is released from duty. The 10 hour rest period must provide the flightcrew member with a minimum of 8 uninterrupted hours of sleep opportunity."
+      },
+      {
+        "id": "000.00.f",
+        "citation": "14 CFR \u00a7 117.25(f)",
+        "verbatim_quote": "(f) If a flightcrew member determines that a rest period under paragraph (e) of this section will not provide eight uninterrupted hours of sleep opportunity, the flightcrew member must notify the certificate holder. The flightcrew member cannot report for the assigned flight duty period until he or she receives a rest period specified in paragraph (e) of this section."
+      },
+      {
+        "id": "000.00.g",
+        "citation": "14 CFR \u00a7 117.25(g)",
+        "verbatim_quote": "(g) If a flightcrew member engaged in deadhead transportation exceeds the applicable flight duty period in Table B of this part, the flightcrew member must be given a rest period equal to the length of the deadhead transportation but not less than the required rest in paragraph (e) of this section before beginning a flight duty period."
+      }
+    ],
+    "cross_references": [],
+    "units": {
+      "time": "minutes",
+      "clock": "UTC",
+      "distance": "nautical_miles"
+    },
+    "temporal_checks": [
+      {
+        "id": "rest_30h_168",
+        "type": "min_rest_gap",
+        "citation": "14 CFR \u00a7 117.25(b)",
+        "verbatim_quote": "(b) Before beginning any reserve or flight duty period a flightcrew member must be given at least 30 consecutive hours free from all duty within the past 168 consecutive hour period.",
+        "min_gap_hours": 30,
+        "within_hours": 168,
+        "condition": "before reserve or FDP"
+      },
+      {
+        "id": "rest_10h",
+        "type": "min_rest_gap",
+        "citation": "14 CFR \u00a7 117.25(e)",
+        "verbatim_quote": "(e) No certificate holder may schedule and no flightcrew member may accept an assignment for any reserve or flight duty period unless the flightcrew member is given a rest period of at least 10 consecutive hours immediately before beginning the reserve or flight duty period measured from the time the flightcrew member is released from duty. The 10 hour rest period must provide the flightcrew member with a minimum of 8 uninterrupted hours of sleep opportunity.",
+        "min_gap_hours": 10,
+        "within_hours": 0,
+        "condition": "immediately before duty"
+      }
+    ]
+  }
+}
