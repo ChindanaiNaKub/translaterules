@@ -38,6 +38,16 @@ def test_interrupted_rest_fails():
     res = solver.evaluate_pairing(p5, packs)
     assert res["legal"] is False
 
+def test_hhmm_overnight_block_duration():
+    # HHMM-only times carry no date; 2300 -> 0100 is a 2h block, not -22h.
+    assert solver.duration_hours({"start": "2300", "end": "0100"}) == 2.0
+
+def test_post_takeoff_extension_needs_claimed_minutes():
+    # A post-takeoff extension with 0 claimed minutes cannot excuse an overage.
+    r = solver.evaluate_117_19_extension(
+        600, 660, {"phase": "post_takeoff", "minutes": 0, "unforeseen": True})
+    assert r["allowed"] is False
+
 def _backup(path):
     os.makedirs(BACKUP_DIR, exist_ok=True)
     dst = os.path.join(BACKUP_DIR, os.path.basename(path))

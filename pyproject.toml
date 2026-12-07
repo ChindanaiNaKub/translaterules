@@ -1,0 +1,9 @@
+[project]
+name = "translaterules"
+version = "1.0.2"
+description = "Offline eCFR rule compiler: eCFR XML -> typed JSON rule -> IROPS engine pack"
+requires-python = ">=3.14"
+license = "MIT"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

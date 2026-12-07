@@ -1,7 +1,7 @@
 import json
 
 def make_23():
-    bundle = json.load(open("data/bundle_117.23.json"))
+    bundle = json.load(open("data/bundle_117_23.json"))
     paras = bundle["section"]["paragraphs"]
     clauses = []
     mapping = [
@@ -38,7 +38,7 @@ def make_23():
     json.dump(compiled, open("data/compiled_117_23.json","w"), indent=2)
 
 def make_25():
-    bundle = json.load(open("data/bundle_117.25.json"))
+    bundle = json.load(open("data/bundle_117_25.json"))
     paras = bundle["section"]["paragraphs"]
     clauses = []
     for i, p in enumerate(paras):

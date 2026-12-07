@@ -13,11 +13,11 @@ def rolling_sum(events, field, window_hours, threshold):
     # returns (ok, max_sum, window)
     maxsum = 0
     worst = None
-    for i, e in enumerate(events):
-        wstart = parse_dt(e["start"]) - timedelta(hours=window_hours)
-        # window [wstart, e end?) use event end as anchor
+    for e in events:
+        # window ends at the event end; sum events overlapping [wend-window, wend]
         wend = parse_dt(e["end"]) if "end" in e else parse_dt(e["start"])
-        # sum events overlapping [wend-window, wend]
+        # shortcut: an event straddling the window edge counts fully,
+        # upgrade to interval clipping if partial hours matter.
         s = 0
         for ev in events:
             ev_start = parse_dt(ev["start"])
@@ -56,7 +56,7 @@ def min_rest_gap(rest_blocks, min_gap_hours, within_hours, anchor=None):
     for rb in blocks:
         try:
             durations.append((rb, _duration_hours(rb)))
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             continue
     if not durations:
         return {"ok": False, "min_gap_hours": min_gap_hours,
@@ -71,7 +71,7 @@ def min_rest_gap(rest_blocks, min_gap_hours, within_hours, anchor=None):
             try:
                 anchor_dt = parse_dt(anchor) if isinstance(anchor, str) else anchor
                 ordered = [t for t in ordered if parse_dt(t[0]["end"]) <= anchor_dt]
-            except Exception:
+            except (TypeError, ValueError):
                 pass
             if not ordered:
                 return {"ok": False, "min_gap_hours": min_gap_hours,
@@ -99,12 +99,12 @@ def min_rest_gap(rest_blocks, min_gap_hours, within_hours, anchor=None):
                 try:
                     s = parse_dt(rb["start"])
                     e = parse_dt(rb["end"])
-                except Exception:
+                except (KeyError, TypeError, ValueError):
                     continue
                 if s >= window_start and e <= anchor_dt:
                     windowed.append({"block": rb, "duration_hours": dur})
             qualifying = windowed
-        except Exception:
+        except (TypeError, ValueError):
             pass
     ok = len(qualifying) > 0
     return {"ok": ok, "min_gap_hours": min_gap_hours,

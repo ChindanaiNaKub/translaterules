@@ -18,7 +18,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 echo "==> pytest"
-python3 -m pytest -q
+python3 -m pytest -q --cov=src --cov-report=term-missing
 
 echo "==> logic gate (117.13 engine pack)"
 python3 src/checks/logic_checks.py data/engine_117_13.json

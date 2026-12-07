@@ -257,8 +257,8 @@ def test_117_3_and_117_19_packs_pass_gates():
     import jsonschema
 
     for section, compiled_path, bundle_path in [
-        ("117.3", "data/compiled_117_3.json", "data/bundle_117.3.json"),
-        ("117.19", "data/compiled_117_19.json", "data/bundle_117.19.json"),
+        ("117.3", "data/compiled_117_3.json", "data/bundle_117_3.json"),
+        ("117.19", "data/compiled_117_19.json", "data/bundle_117_19.json"),
     ]:
         compiled = json.load(open(compiled_path))
         bundle = json.load(open(bundle_path))

@@ -29,12 +29,12 @@ def main():
     if os.path.exists(MANIFEST_FILE):
         try:
             manifest = json.load(open(MANIFEST_FILE))
-        except Exception:
+        except (OSError, ValueError):
             manifest = {"sections": {}}
     manifest.setdefault("sections", {})
     changed = []
     for s in SECTIONS:
-        out = "data/bundle_{}.json".format(s)
+        out = "data/bundle_{}.json".format(s.replace(".", "_"))
         subprocess.run([sys.executable, "src/resolver/ecfr_resolver.py", "--section", s, "--date", "2026-12-02", "--out", out], check=True)
         newh = hash_bundle(out)
         oldh = stored.get(s)
@@ -54,14 +54,14 @@ def main():
             try:
                 d = json.load(open(cp))
                 entry["compiled_hash"] = hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-            except Exception:
+            except (OSError, ValueError):
                 entry["compiled_hash"] = hashlib.sha256(open(cp, "rb").read()).hexdigest()
         entry["source_xml_hash"] = newh
         if os.path.exists(sp):
             try:
                 d = json.load(open(sp))
                 entry["signoff_hash"] = hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-            except Exception:
+            except (OSError, ValueError):
                 entry["signoff_hash"] = hashlib.sha256(open(sp, "rb").read()).hexdigest()
         entry["approved"] = entry.get("approved", False) and os.path.exists(sp) and os.path.exists(cp)
         manifest["sections"][s] = entry

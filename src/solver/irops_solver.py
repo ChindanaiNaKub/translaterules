@@ -19,10 +19,10 @@ def _repo_path(rel):
 
 LOADED_FILES = {
     "117.13": (_repo_path("data/engine_117_13.json"), _repo_path("data/bundle_117_13.json"), _repo_path("data/signoff_117_13.json")),
-    "117.19": (_repo_path("data/compiled_117_19.json"), _repo_path("data/bundle_117.19.json"), _repo_path("data/signoff_117_19.json")),
+    "117.19": (_repo_path("data/compiled_117_19.json"), _repo_path("data/bundle_117_19.json"), _repo_path("data/signoff_117_19.json")),
     "117.23": (_repo_path("data/compiled_117_23.json"), _repo_path("data/bundle_117_23.json"), _repo_path("data/signoff_117_23.json")),
     "117.25": (_repo_path("data/compiled_117_25.json"), _repo_path("data/bundle_117_25.json"), _repo_path("data/signoff_117_25.json")),
-    "117.3": (_repo_path("data/compiled_117_3.json"), _repo_path("data/bundle_117.3.json"), _repo_path("data/signoff_117_3.json")),
+    "117.3": (_repo_path("data/compiled_117_3.json"), _repo_path("data/bundle_117_3.json"), _repo_path("data/signoff_117_3.json")),
 }
 
 class ManifestLockError(Exception):
@@ -34,7 +34,7 @@ def source_hash(path):
             data = json.load(f)
         blob = json.dumps(data, sort_keys=True, ensure_ascii=False).encode()
         return hashlib.sha256(blob).hexdigest()
-    except Exception:
+    except (OSError, ValueError):
         return hashlib.sha256(open(path,"rb").read()).hexdigest()
 
 hash_file = source_hash
@@ -51,8 +51,19 @@ def _parse(s):
             return today.replace(hour=int(s2[:2]), minute=int(s2[2:]))
     return None
 
+def _is_hhmm(s):
+    s = str(s).strip()
+    return s.isdigit() and len(s) <= 4
+
+def _minutes_between(start, end):
+    minutes = (_parse(end) - _parse(start)).total_seconds() / 60.0
+    if minutes < 0 and _is_hhmm(start) and _is_hhmm(end):
+        # HHMM-only times carry no date, so an overnight block reads negative.
+        minutes += 1440.0
+    return minutes
+
 def duration_hours(block):
-    return (_parse(block["end"]) - _parse(block["start"])).total_seconds() / 3600.0
+    return _minutes_between(block["start"], block["end"]) / 60.0
 
 def theater_diff_lon(a, b):
     return abs((a - b + 180) % 360 - 180)
@@ -79,7 +90,7 @@ def has_rest_ge(rest_blocks, hours):
         try:
             if duration_hours(rb) >= hours:
                 return True, rb
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             pass
     return False, None
 
@@ -94,7 +105,7 @@ def derive_acclimated(pairing, duty=None):
             starts = [_parse(e["start"]) for e in events]
             ends = [_parse(e["end"]) for e in events]
             span = (max(ends) - min(starts)).total_seconds() / 3600.0
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             span = 0
         if span >= 72 and not crosses_theater(events):
             return True
@@ -112,7 +123,7 @@ def derive_last_acclimated_time(pairing):
     if events:
         try:
             return _parse(events[0]["start"]).strftime("%H%M")
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             pass
     return None
 
@@ -146,7 +157,7 @@ def derive_scheduled_fdp_minutes(pairing, duty=None):
             if "fdp_hours" in e:
                 total += float(e["fdp_hours"]) * 60
             elif "start" in e and "end" in e:
-                total += (_parse(e["end"]) - _parse(e["start"])).total_seconds() / 60.0
+                total += _minutes_between(e["start"], e["end"])
         if total > 0:
             return int(round(total))
     return pairing.get("scheduled_fdp_minutes")
@@ -158,7 +169,7 @@ def derive_report_time(pairing, duty=None):
     if events:
         try:
             return _parse(events[0]["start"]).strftime("%H%M")
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             pass
     return pairing.get("report_time", "0700")
 
@@ -172,7 +183,7 @@ def derive_crew_state(pairing):
         "report_time": derive_report_time(pairing),
         "theater_transition": crosses_theater(pairing.get("events", [])),
         "deadhead_minutes": sum(
-            int(round((_parse(e["end"]) - _parse(e["start"])).total_seconds() / 60.0))
+            int(round(_minutes_between(e["start"], e["end"])))
             for e in pairing.get("events", [])
             if (e.get("deadhead") or e.get("is_deadhead")) and "start" in e and "end" in e
         ),
@@ -298,7 +309,7 @@ def evaluate_117_19_extension(table_max_minutes, scheduled_fdp_minutes, extensio
                 "reporting_required": reporting}
     # post_takeoff: 117.19(b)(1) allows extension to land with no 2-hour cap,
     # and 117.19(b)(3) allows exceeding 117.23(c) cumulative FDP limits.
-    if over_table > minutes and minutes > 0:
+    if over_table > minutes:
         return {"allowed": False, "citation": "14 CFR \u00a7 117.19(b)(1)",
                 "reason": "scheduled overage exceeds claimed extension minutes",
                 "excuses_table": False, "excuses_cumulative_fdp": False,
@@ -339,7 +350,7 @@ def evaluate_pairing(pairing, packs=None):
                                  "acclimated": d["acclimated"], "scheduled_fdp_minutes": d.get("scheduled_fdp_minutes")},
                       "result": r})
         trace.append({"rule_id": "CFR_14_117_3", "citation": "14 CFR § 117.3",
-                      "source_xml_hash": source_hash(_repo_path("data/bundle_117.3.json")) if os.path.exists(_repo_path("data/bundle_117.3.json")) else None,
+                      "source_xml_hash": source_hash(_repo_path("data/bundle_117_3.json")) if os.path.exists(_repo_path("data/bundle_117_3.json")) else None,
                       "derived": {"acclimated": d["acclimated"], "theater_transition": crew.get("theater_transition")},
                       "result": {"ok": True, "acclimated": d["acclimated"]}})
         if crew.get("deadhead_minutes", 0) > 0:
@@ -380,8 +391,8 @@ def evaluate_pairing(pairing, packs=None):
         table_max_minutes, scheduled_minutes or 0, ext_spec, cumulative_fdp_exceeded)
     trace.append({"rule_id": pack19.get("rule_id", "CFR_14_117_19"),
                   "citation": ext_result["citation"],
-                  "source_xml_hash": source_hash(_repo_path("data/bundle_117.19.json"))
-                  if os.path.exists(_repo_path("data/bundle_117.19.json")) else None,
+                  "source_xml_hash": source_hash(_repo_path("data/bundle_117_19.json"))
+                  if os.path.exists(_repo_path("data/bundle_117_19.json")) else None,
                   "inputs": {"table_max_minutes": table_max_minutes,
                              "scheduled_fdp_minutes": scheduled_minutes,
                              "extension": ext_spec,
@@ -455,7 +466,7 @@ def fdp_end(pairing):
     if events:
         try:
             return _parse(events[-1]["end"]).isoformat()
-        except Exception:
+        except (KeyError, TypeError, ValueError):
             pass
     return None
 

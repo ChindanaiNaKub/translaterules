@@ -16,13 +16,14 @@ python3 -m pip install -r requirements.txt
 bash scripts/reproduce.sh
 ```
 
-The script runs the pytest suite (27 tests), the 117.13 logic gate, the
+The script runs the pytest suite (44 tests, with a coverage report), the 117.13 logic gate, the
 mutation gate (5/5 caught), the blind loop on mock fixtures (15/15
 boundary tests), and a solver smoke over the replay pairings, then
 verifies the data outputs are left with no diff. It backs up and
 restores the solver and blind-loop outputs so the command leaves
 data/ untouched. No model server or network access is needed; the
-local-model benchmark stays opt-in (see below).
+local-model benchmark stays opt-in (see below). CI runs the same script
+on every push and pull request.
 
 ## Scope expansion
 
